@@ -1,0 +1,215 @@
+table,row_key,column,issue,original_value,injected_value
+orders,ORD-01603,prep_time_min,nilai kosong,15.0,
+orders,ORD-03838,prep_time_min,nilai kosong,13.0,
+orders,ORD-01555,prep_time_min,nilai kosong,14.4,
+orders,ORD-03744,prep_time_min,nilai kosong,6.6,
+orders,ORD-00768,prep_time_min,nilai kosong,17.7,
+orders,ORD-06977,prep_time_min,nilai kosong,12.5,
+orders,ORD-05482,prep_time_min,nilai kosong,7.9,
+orders,ORD-03378,prep_time_min,nilai kosong,18.1,
+orders,ORD-01520,prep_time_min,nilai kosong,11.7,
+orders,ORD-05438,prep_time_min,nilai kosong,23.6,
+orders,ORD-06730,prep_time_min,nilai kosong,19.1,
+orders,ORD-05550,prep_time_min,nilai kosong,18.8,
+orders,ORD-04000,prep_time_min,nilai kosong,9.5,
+orders,ORD-06745,prep_time_min,nilai kosong,20.5,
+orders,ORD-07262,prep_time_min,nilai kosong,14.6,
+orders,ORD-04265,prep_time_min,nilai kosong,8.9,
+orders,ORD-04802,prep_time_min,nilai kosong,13.9,
+orders,ORD-01736,prep_time_min,nilai kosong,10.8,
+orders,ORD-03533,prep_time_min,nilai kosong,18.8,
+orders,ORD-01585,prep_time_min,nilai kosong,26.9,
+orders,ORD-00266,prep_time_min,nilai kosong,10.9,
+orders,ORD-03848,prep_time_min,nilai kosong,6.9,
+orders,ORD-00451,prep_time_min,nilai kosong,7.2,
+orders,ORD-06819,prep_time_min,nilai kosong,14.3,
+orders,ORD-04910,prep_time_min,nilai kosong,14.2,
+orders,ORD-00831,prep_time_min,nilai kosong,11.7,
+orders,ORD-01913,prep_time_min,nilai kosong,7.1,
+orders,ORD-07177,prep_time_min,nilai kosong,8.9,
+orders,ORD-02944,prep_time_min,nilai kosong,14.3,
+orders,ORD-05713,prep_time_min,nilai kosong,10.3,
+orders,ORD-03887,prep_time_min,nilai kosong,10.5,
+orders,ORD-02749,prep_time_min,nilai kosong,19.1,
+orders,ORD-04497,prep_time_min,nilai kosong,14.7,
+orders,ORD-05677,prep_time_min,nilai kosong,44.5,
+orders,ORD-04816,prep_time_min,nilai kosong,40.7,
+orders,ORD-03541,prep_time_min,nilai kosong,14.3,
+orders,ORD-06687,prep_time_min,nilai kosong,16.3,
+orders,ORD-02423,prep_time_min,outlier tidak wajar,22.3,0.0
+orders,ORD-05568,prep_time_min,outlier tidak wajar,20.7,0.0
+orders,ORD-00168,prep_time_min,outlier tidak wajar,5.2,0.0
+orders,ORD-03833,prep_time_min,outlier tidak wajar,7.4,0.0
+orders,ORD-06957,prep_time_min,outlier tidak wajar,14.9,-5.0
+orders,ORD-07395,prep_time_min,outlier tidak wajar,10.6,-5.0
+orders,ORD-05074,prep_time_min,outlier tidak wajar,12.1,0.0
+orders,ORD-01306,prep_time_min,outlier tidak wajar,11.6,-5.0
+orders,ORD-02948,prep_time_min,outlier tidak wajar,8.1,-5.0
+orders,ORD-06498,prep_time_min,outlier tidak wajar,12.7,101.6
+orders,ORD-02667,prep_time_min,outlier tidak wajar,15.1,0.0
+orders,ORD-01962,prep_time_min,outlier tidak wajar,14.4,115.2
+orders,ORD-04983,prep_time_min,outlier tidak wajar,11.7,240.0
+orders,ORD-01744,prep_time_min,outlier tidak wajar,29.5,236.0
+orders,ORD-05509,prep_time_min,outlier tidak wajar,10.5,240.0
+orders,ORD-01638,prep_time_min,outlier tidak wajar,7.9,63.2
+orders,ORD-03627,prep_time_min,outlier tidak wajar,23.9,-5.0
+orders,ORD-02170,prep_time_min,outlier tidak wajar,6.5,52.0
+orders,ORD-02169,prep_time_min,outlier tidak wajar,18.5,240.0
+orders,ORD-00199,prep_time_min,outlier tidak wajar,9.8,-5.0
+orders,ORD-06379,prep_time_min,outlier tidak wajar,26.7,213.6
+orders,ORD-06848,prep_time_min,outlier tidak wajar,17.6,0.0
+orders,ORD-04873,prep_time_min,outlier tidak wajar,16.8,0.0
+orders,ORD-06265,dine_duration_min,nilai kosong,64.0,
+orders,ORD-06341,dine_duration_min,nilai kosong,34.0,
+orders,ORD-02588,dine_duration_min,nilai kosong,48.0,
+orders,ORD-01905,dine_duration_min,nilai kosong,53.0,
+orders,ORD-01263,dine_duration_min,nilai kosong,57.0,
+orders,ORD-03728,dine_duration_min,nilai kosong,50.0,
+orders,ORD-00161,dine_duration_min,nilai kosong,47.0,
+orders,ORD-05198,dine_duration_min,nilai kosong,65.0,
+orders,ORD-05413,dine_duration_min,nilai kosong,39.0,
+orders,ORD-06818,dine_duration_min,nilai kosong,78.0,
+orders,ORD-02764,dine_duration_min,nilai kosong,52.0,
+orders,ORD-06120,dine_duration_min,nilai kosong,35.0,
+orders,ORD-03400,dine_duration_min,nilai kosong,54.0,
+orders,ORD-00143,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-00679,payment_method,format tidak konsisten,QRIS,qris
+orders,ORD-04722,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-06612,payment_method,format tidak konsisten,Tunai,Tunai 
+orders,ORD-06624,payment_method,format tidak konsisten,QRIS, Qris
+orders,ORD-01920,payment_method,format tidak konsisten,Tunai,TUNAI
+orders,ORD-03562,payment_method,format tidak konsisten,Dompet Digital,Dompet digital
+orders,ORD-07554,payment_method,format tidak konsisten,Tunai,Tunai 
+orders,ORD-00988,payment_method,format tidak konsisten,QRIS,qris
+orders,ORD-00489,payment_method,format tidak konsisten,QRIS, Qris
+orders,ORD-03740,payment_method,format tidak konsisten,Dompet Digital,Dompet digital
+orders,ORD-02144,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-00225,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-02786,payment_method,format tidak konsisten,Dompet Digital,Dompet digital
+orders,ORD-00019,payment_method,format tidak konsisten,QRIS, Qris
+orders,ORD-07360,payment_method,format tidak konsisten,QRIS, Qris
+orders,ORD-04171,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-05606,payment_method,format tidak konsisten,Tunai,TUNAI
+orders,ORD-03523,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-00496,payment_method,format tidak konsisten,Tunai,tunai
+orders,ORD-03007,payment_method,format tidak konsisten,Dompet Digital,dompet digital
+orders,ORD-00771,payment_method,format tidak konsisten,QRIS, Qris
+orders,ORD-07059,payment_method,format tidak konsisten,QRIS,qris
+orders,ORD-06023,payment_method,format tidak konsisten,QRIS, Qris
+orders,ORD-00935,payment_method,format tidak konsisten,Kartu Debit,Debit
+orders,ORD-02521,payment_method,format tidak konsisten,QRIS,qris
+orders,ORD-05835,payment_method,format tidak konsisten,Dompet Digital,dompet digital
+orders,ORD-02597,payment_method,format tidak konsisten,Tunai,tunai
+orders,ORD-06974,payment_method,format tidak konsisten,QRIS,qris
+orders,ORD-02723,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-04193,payment_method,format tidak konsisten,Kartu Debit,Debit
+orders,ORD-02801,payment_method,format tidak konsisten,Dompet Digital,dompet digital
+orders,ORD-05833,payment_method,format tidak konsisten,Tunai,Tunai 
+orders,ORD-05047,payment_method,format tidak konsisten,Tunai,Tunai 
+orders,ORD-00412,payment_method,format tidak konsisten,Dompet Digital,dompet digital
+orders,ORD-06848,payment_method,format tidak konsisten,Tunai,tunai
+orders,ORD-07481,payment_method,format tidak konsisten,QRIS,qris
+orders,ORD-02398,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-01150,payment_method,format tidak konsisten,Dompet Digital,Dompet digital
+orders,ORD-03561,payment_method,format tidak konsisten,Kartu Debit,Debit
+orders,ORD-05756,payment_method,format tidak konsisten,Tunai,TUNAI
+orders,ORD-04689,payment_method,format tidak konsisten,Tunai,tunai
+orders,ORD-05787,payment_method,format tidak konsisten,Dompet Digital,Dompet digital
+orders,ORD-04601,payment_method,format tidak konsisten,QRIS,qris
+orders,ORD-01619,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-07003,payment_method,format tidak konsisten,QRIS,qris
+orders,ORD-01387,payment_method,format tidak konsisten,QRIS,qris
+orders,ORD-00836,payment_method,format tidak konsisten,Dompet Digital,dompet digital
+orders,ORD-03938,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-03498,payment_method,format tidak konsisten,Tunai,tunai
+orders,ORD-06097,payment_method,format tidak konsisten,Tunai,tunai
+orders,ORD-02280,payment_method,format tidak konsisten,Tunai,Tunai 
+orders,ORD-00812,payment_method,format tidak konsisten,Tunai,Tunai 
+orders,ORD-00537,payment_method,format tidak konsisten,QRIS,qris
+orders,ORD-04732,payment_method,format tidak konsisten,Dompet Digital,Dompet digital
+orders,ORD-03902,payment_method,format tidak konsisten,QRIS,qris
+orders,ORD-00338,payment_method,format tidak konsisten,Dompet Digital,dompet digital
+orders,ORD-01967,payment_method,format tidak konsisten,Kartu Debit,kartu debit
+orders,ORD-00525,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-01953,payment_method,format tidak konsisten,Kartu Debit,kartu debit
+orders,ORD-00728,payment_method,format tidak konsisten,QRIS, Qris
+orders,ORD-00067,payment_method,format tidak konsisten,Dompet Digital,Dompet digital
+orders,ORD-01158,payment_method,format tidak konsisten,QRIS,qris
+orders,ORD-06925,payment_method,format tidak konsisten,Dompet Digital,Dompet digital
+orders,ORD-00984,payment_method,format tidak konsisten,Tunai,TUNAI
+orders,ORD-05694,payment_method,format tidak konsisten,QRIS, Qris
+orders,ORD-05137,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-00797,payment_method,format tidak konsisten,Tunai,Tunai 
+orders,ORD-04318,payment_method,format tidak konsisten,Tunai,tunai
+orders,ORD-00086,payment_method,format tidak konsisten,Tunai,TUNAI
+orders,ORD-04264,payment_method,format tidak konsisten,Tunai,TUNAI
+orders,ORD-01904,payment_method,format tidak konsisten,Kartu Debit,Debit
+orders,ORD-01528,payment_method,format tidak konsisten,Tunai,tunai
+orders,ORD-02027,payment_method,format tidak konsisten,QRIS,QRIS 
+orders,ORD-00526,service_type,format tidak konsisten,delivery,delivery 
+orders,ORD-06881,service_type,format tidak konsisten,takeaway,takeaway 
+orders,ORD-01686,service_type,format tidak konsisten,dine-in,DINE-IN
+orders,ORD-02955,service_type,format tidak konsisten,dine-in,Dine-in
+orders,ORD-06751,service_type,format tidak konsisten,takeaway,Takeaway
+orders,ORD-03864,service_type,format tidak konsisten,delivery,delivery 
+orders,ORD-01009,service_type,format tidak konsisten,takeaway,takeaway 
+orders,ORD-00943,service_type,format tidak konsisten,dine-in,DINE-IN
+orders,ORD-02457,service_type,format tidak konsisten,takeaway,takeaway 
+orders,ORD-05845,service_type,format tidak konsisten,dine-in,Dine-in
+orders,ORD-02299,service_type,format tidak konsisten,takeaway,takeaway 
+orders,ORD-00577,service_type,format tidak konsisten,takeaway,Takeaway
+orders,ORD-05156,service_type,format tidak konsisten,dine-in,Dine-in
+orders,ORD-04315,service_type,format tidak konsisten,takeaway,takeaway 
+orders,ORD-03895,service_type,format tidak konsisten,delivery,Delivery
+orders,ORD-06989,service_type,format tidak konsisten,dine-in,DINE-IN
+orders,ORD-06266,service_type,format tidak konsisten,delivery,delivery 
+orders,ORD-01841,service_type,format tidak konsisten,dine-in,DINE-IN
+orders,ORD-03373,service_type,format tidak konsisten,dine-in,Dine-in
+orders,ORD-03482,service_type,format tidak konsisten,dine-in,DINE-IN
+orders,ORD-05449,service_type,format tidak konsisten,dine-in,DINE-IN
+orders,ORD-04734,service_type,format tidak konsisten,dine-in,DINE-IN
+orders,ORD-02373,service_type,format tidak konsisten,dine-in,DINE-IN
+orders,ORD-02164,service_type,format tidak konsisten,delivery,Delivery
+orders,ORD-05138,service_type,format tidak konsisten,dine-in,Dine-in
+orders,ORD-02979,service_type,format tidak konsisten,dine-in,Dine-in
+orders,ORD-05592,service_type,format tidak konsisten,dine-in,DINE-IN
+orders,ORD-03367,service_type,format tidak konsisten,dine-in,Dine-in
+orders,ORD-06621,service_type,format tidak konsisten,dine-in,Dine-in
+orders,ORD-03704,service_type,format tidak konsisten,dine-in,DINE-IN
+orders,ORD-05129,service_type,format tidak konsisten,takeaway,Takeaway
+orders,ORD-05886,service_type,format tidak konsisten,dine-in,Dine-in
+orders,ORD-01737,service_type,format tidak konsisten,delivery,Delivery
+orders,ORD-06158,service_type,format tidak konsisten,delivery,delivery 
+orders,ORD-03741,service_type,format tidak konsisten,delivery,delivery 
+orders,ORD-04583,service_type,format tidak konsisten,takeaway,takeaway 
+orders,ORD-00262,service_type,format tidak konsisten,dine-in,DINE-IN
+feedback,FB-01497,rating,nilai kosong,5.0,
+feedback,FB-01736,rating,nilai kosong,5.0,
+feedback,FB-00506,rating,nilai kosong,4.0,
+feedback,FB-00705,rating,nilai kosong,4.0,
+feedback,FB-00143,rating,nilai kosong,5.0,
+feedback,FB-02077,rating,nilai kosong,4.0,
+feedback,FB-00823,rating,nilai kosong,4.0,
+feedback,FB-01601,rating,nilai kosong,4.0,
+feedback,FB-00653,rating,nilai kosong,3.0,
+feedback,FB-01511,review_text,format tidak konsisten,"Gulai Kepala Ikan Kakap enak, porsinya pas. Pelayanannya cepat dan ramah.","  Gulai Kepala Ikan Kakap enak, porsinya pas. Pelayanannya cepat dan ramah."
+feedback,FB-00356,review_text,format tidak konsisten,Rasa Gulai Kepala Ikan Kakap khas dan konsisten. Pesanan datang tepat waktu. Recommended buat yang mau coba masakan Minang.,  Rasa Gulai Kepala Ikan Kakap khas dan konsisten. Pesanan datang tepat waktu. Recommended buat yang mau coba masakan Minang.
+feedback,FB-01295,review_text,format tidak konsisten,Gulai tunjangnya lembut dan kuahnya kental. Pelayanannya ramah. Suasananya enak buat makan bareng keluarga. Pasti balik lagi.,  GULAI TUNJANGNYA LEMBUT DAN KUAHNYA KENTAL. PELAYANANNYA RAMAH. SUASANANYA ENAK BUAT MAKAN BARENG KELUARGA. PASTI BALIK LAGI. 
+feedback,FB-01508,review_text,format tidak konsisten,Paket Rendang Komplit bumbunya terasa dan segar.,  Paket Rendang Komplit bumbunya terasa dan segar.
+feedback,FB-00457,review_text,format tidak konsisten,"Rendang dagingnya lembut, santannya pas.","  Rendang dagingnya lembut, santannya pas."
+feedback,FB-01727,review_text,format tidak konsisten,"Rasa Ikan Bakar Lado Mudo khas dan konsisten. Walaupun agak lama (sekitar 22 menit), rasanya sepadan.","  RASA IKAN BAKAR LADO MUDO KHAS DAN KONSISTEN. WALAUPUN AGAK LAMA (SEKITAR 22 MENIT), RASANYA SEPADAN. "
+feedback,FB-00355,review_text,format tidak konsisten,Pesanan cepat sekali datangnya. Tempatnya bersih dan nyaman. Cocok buat makan bareng keluarga.,  PESANAN CEPAT SEKALI DATANGNYA. TEMPATNYA BERSIH DAN NYAMAN. COCOK BUAT MAKAN BARENG KELUARGA. 
+feedback,FB-01240,review_text,format tidak konsisten,Pelayanannya cepat dan ramah.,  Pelayanannya cepat dan ramah.
+feedback,FB-00048,review_text,format tidak konsisten,Dendengnya gurih dan tidak terlalu keras.,  Dendengnya gurih dan tidak terlalu keras.
+feedback,FB-00861,review_text,format tidak konsisten,Rasa Gulai Kepala Ikan Kakap khas dan konsisten. Pelayanannya ramah.,  Rasa Gulai Kepala Ikan Kakap khas dan konsisten. Pelayanannya ramah.
+feedback,FB-01083,review_text,format tidak konsisten,Rendangnya empuk dan bumbunya meresap sampai dalam. Pelayanannya cepat dan ramah. Tempatnya bersih dan nyaman.,  Rendangnya empuk dan bumbunya meresap sampai dalam. Pelayanannya cepat dan ramah. Tempatnya bersih dan nyaman.
+feedback,FB-01363,review_text,format tidak konsisten,Ayam Balado bumbunya terasa dan segar. Pelayanannya ramah.,  AYAM BALADO BUMBUNYA TERASA DAN SEGAR. PELAYANANNYA RAMAH. 
+feedback,FB-01926,review_text,format tidak konsisten,Ayam popnya gurih dan tidak berminyak.,  AYAM POPNYA GURIH DAN TIDAK BERMINYAK. 
+feedback,FB-00076,review_text,format tidak konsisten,Pelayanannya cepat dan ramah.,  Pelayanannya cepat dan ramah.
+feedback,FB-01489,review_text,format tidak konsisten,"Ayam popnya gurih dan tidak berminyak. Walaupun agak lama (sekitar 24 menit), rasanya sepadan. Paket delivery rapi dan makanannya masih hangat.","  AYAM POPNYA GURIH DAN TIDAK BERMINYAK. WALAUPUN AGAK LAMA (SEKITAR 24 MENIT), RASANYA SEPADAN. PAKET DELIVERY RAPI DAN MAKANANNYA MASIH HANGAT. "
+feedback,FB-00874,review_text,format tidak konsisten,Pelayanannya cepat dan ramah. Suasananya enak buat makan bareng keluarga.,  PELAYANANNYA CEPAT DAN RAMAH. SUASANANYA ENAK BUAT MAKAN BARENG KELUARGA. 
+feedback,FB-00290,review_text,format tidak konsisten,"Satenya empuk dengan kuah yang mantap. Cepat disajikan, tidak perlu nunggu lama.","  SATENYA EMPUK DENGAN KUAH YANG MANTAP. CEPAT DISAJIKAN, TIDAK PERLU NUNGGU LAMA. "
+feedback,FB-00717,review_text,format tidak konsisten,Lumayan.,  LUMAYAN. 
+feedback,FB-00056,review_text,format tidak konsisten,Rasa Gulai Kepala Ikan Kakap khas dan konsisten. Pesanan cepat sekali datangnya.,  Rasa Gulai Kepala Ikan Kakap khas dan konsisten. Pesanan cepat sekali datangnya.
+feedback,FB-00805,review_text,format tidak konsisten,"Sate Padangnya gurih, kuahnya kental dan pedasnya pas. Walaupun agak lama (sekitar 20 menit), rasanya sepadan. Paket delivery rapi dan makanannya masih hangat.","  SATE PADANGNYA GURIH, KUAHNYA KENTAL DAN PEDASNYA PAS. WALAUPUN AGAK LAMA (SEKITAR 20 MENIT), RASANYA SEPADAN. PAKET DELIVERY RAPI DAN MAKANANNYA MASIH HANGAT. "
+feedback,FB-00366,review_text,format tidak konsisten,Ayam Balado bumbunya terasa dan segar.,  Ayam Balado bumbunya terasa dan segar.

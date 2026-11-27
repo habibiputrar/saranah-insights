@@ -1,0 +1,32 @@
+item_id,item_name,unit,unit_cost
+ING-01,Daging Sapi,kg,140000
+ING-02,Tunjang Sapi,kg,75000
+ING-03,Ayam Potong,kg,42000
+ING-04,Daging Itik,kg,78000
+ING-05,Ikan Kakap,kg,78000
+ING-06,Paru Sapi,kg,58000
+ING-07,Telur Ayam,butir,2500
+ING-08,Santan Kelapa,liter,28000
+ING-09,Cabai Merah,kg,48000
+ING-10,Cabai Hijau,kg,42000
+ING-11,Bawang Merah,kg,38000
+ING-12,Bawang Putih,kg,36000
+ING-13,Rempah Bumbu Dasar,kg,90000
+ING-14,Beras,kg,15500
+ING-15,Kentang,kg,17000
+ING-16,Daun Singkong,kg,9000
+ING-17,Terong,kg,13000
+ING-18,Nangka Muda,kg,11000
+ING-19,Minyak Goreng,liter,19500
+ING-20,Arang,kg,9500
+ING-21,Tepung,kg,14000
+ING-22,Gula Pasir,kg,18000
+ING-23,Teh,kg,85000
+ING-24,Kopi Daun Kawa,kg,60000
+ING-25,Jeruk Peras,kg,26000
+ING-26,Alpukat,kg,32000
+ING-27,Susu Kental Manis,kaleng,14500
+ING-28,Pasta Durian,kg,95000
+ING-29,Pisang,kg,16000
+ING-30,Air Mineral,botol,2600
+ING-31,Es Batu,kg,3000
