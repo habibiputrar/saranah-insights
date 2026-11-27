@@ -1,0 +1,107 @@
+Validasi dataset: data/clean
+
+[1. Jumlah baris]
+  OK      branches  ->  3 baris, 6 kolom
+  OK      menu_cost  ->  30 baris, 6 kolom
+  OK      orders  ->  7,715 baris, 9 kolom
+  OK      order_items  ->  53,686 baris, 5 kolom
+  OK      tables  ->  60 baris, 4 kolom
+  OK      inventory  ->  93 baris, 9 kolom
+  OK      feedback  ->  2,363 baris, 4 kolom
+  OK      ingredients  ->  31 baris, 4 kolom
+  OK      recipes  ->  145 baris, 3 kolom
+  OK      inventory_ledger  ->  2,790 baris, 8 kolom
+  OK      orders minimal 1.500  ->  7,715
+  OK      jumlah cabang = 3
+  OK      jumlah meja per cabang 25 / 20 / 15  ->  {'BR-01': 25, 'BR-02': 20, 'BR-03': 15}
+  OK      jumlah menu sekitar 30  ->  30
+
+[2. Primary key dan foreign key]
+  OK      PK branches(branch_id)  ->  duplikat 0, kosong 0
+  OK      PK menu_cost(menu_id)  ->  duplikat 0, kosong 0
+  OK      PK orders(order_id)  ->  duplikat 0, kosong 0
+  OK      PK order_items(order_item_id)  ->  duplikat 0, kosong 0
+  OK      PK tables(table_id)  ->  duplikat 0, kosong 0
+  OK      PK inventory(inventory_id)  ->  duplikat 0, kosong 0
+  OK      PK feedback(feedback_id)  ->  duplikat 0, kosong 0
+  OK      PK ingredients(item_id)  ->  duplikat 0, kosong 0
+  OK      PK recipes(menu_id, item_id)  ->  duplikat 0, kosong 0
+  OK      PK inventory_ledger(ledger_id)  ->  duplikat 0, kosong 0
+  OK      FK tables.branch_id -> branches.branch_id  ->  tidak valid 0
+  OK      FK orders.branch_id -> branches.branch_id  ->  tidak valid 0
+  OK      FK orders.table_id -> tables.table_id  ->  tidak valid 0
+  OK      FK order_items.order_id -> orders.order_id  ->  tidak valid 0
+  OK      FK order_items.menu_id -> menu_cost.menu_id  ->  tidak valid 0
+  OK      FK feedback.order_id -> orders.order_id  ->  tidak valid 0
+  OK      FK inventory.branch_id -> branches.branch_id  ->  tidak valid 0
+  OK      FK inventory.item_id -> ingredients.item_id  ->  tidak valid 0
+  OK      FK recipes.menu_id -> menu_cost.menu_id  ->  tidak valid 0
+  OK      FK recipes.item_id -> ingredients.item_id  ->  tidak valid 0
+  OK      FK inventory_ledger.inventory_id -> inventory.inventory_id  ->  tidak valid 0
+  OK      setiap transaksi punya minimal 1 item  ->  tanpa item 0
+
+[3. Nilai kosong, tipe data, dan format]
+  OK      nilai kosong orders.prep_time_min  ->  0 baris
+  OK      nilai kosong orders.dine_duration_min (dine-in)  ->  0 baris
+  OK      nilai kosong feedback.rating  ->  0 baris
+  OK      nilai kosong feedback.review_text  ->  0 baris
+  OK      non dine-in tidak memakai meja
+  OK      dine-in selalu punya table_id
+  OK      order_datetime bisa dibaca sebagai waktu  ->  gagal 0
+  OK      orders.total_amount numerik
+  OK      orders.prep_time_min numerik
+  OK      orders.dine_duration_min numerik
+  OK      service_type sesuai nilai baku  ->  0 baris
+  OK      payment_method sesuai nilai baku  ->  0 baris
+  OK      prep_time_min di rentang 0 sampai 90 menit  ->  0 baris
+  OK      review_text tanpa spasi berlebih  ->  0 baris
+  OK      rating bernilai 1 sampai 5
+
+[4. Nominal, harga, biaya bahan, dan margin]
+  OK      total_amount = jumlah qty x harga satuan item  ->  selisih pada 0 transaksi
+  OK      unit_price = selling_price menu
+  OK      qty selalu bilangan bulat positif
+  OK      food_cost sesuai resep x harga bahan (toleransi Rp25)  ->  selisih terbesar Rp25
+  OK      food_cost < selling_price
+  OK      setiap menu punya resep
+  OK      ada menu bermargin < 25%  ->  5 menu: Rendang Daging, Gulai Tunjang, Gulai Kepala Ikan Kakap, Jus Alpukat, Es Durian
+  OK      rentang margin menu  ->  20.8% sampai 90.5%
+
+[5. Rentang tanggal, jam operasional, dan meja]
+  OK      periode 30 hari  ->  2026-10-05 sampai 2026-11-03 (30 hari)
+  OK      setiap cabang punya transaksi tiap hari  ->  cabang bermasalah: []
+  OK      waktu pesan dalam jam operasional (10.00 sampai 21.45, termasuk yang menunggu meja)
+  OK      durasi meja antara 20 dan 180 menit  ->  min 25, rata-rata 54.3, maks 110
+  OK      meja milik cabang yang sama dengan pesanan
+  OK      tidak ada dua pesanan memakai meja yang sama pada waktu bersamaan  ->  tumpang tindih 0
+  OK      meja selesai dipakai paling lambat 23.00
+
+[6. Stok bahan dan bahan terbuang]
+  OK      stok awal + beli - pakai - buang = stok akhir (tiap hari)  ->  selisih maks 0.0000
+  OK      stok awal hari ini = stok akhir kemarin
+  OK      stok tidak pernah negatif
+  OK      jumlah terbuang tidak negatif
+  OK      inventory.used_qty = jumlah used_qty riwayat
+  OK      inventory.waste_qty = jumlah waste_qty riwayat
+  OK      inventory.stock_qty = stok akhir hari terakhir
+  OK      pemakaian bahan = penjualan item x resep  ->  selisih maks 0.0000
+  OK      nama dan satuan di inventory sama dengan tabel ingredients
+  OK      bahan di bawah atau sama dengan stok minimum  ->  13 dari 93 baris inventory
+  OK      food waste (rata-rata tertimbang nilai)  ->  5.89%; 43 baris > 5%
+
+[7. Konsistensi KPI]
+  OK      Total Revenue dari orders = dari order_items  ->  Rp1,269,330,000
+  OK      Total Orders = order unik pada order_items  ->  7,715
+  OK      Total Revenue (Rp)  ->  1,269,330,000
+  OK      Total Orders  ->  7,715
+  OK      Avg. Preparation Time (menit)  ->  14.47
+  OK      Delayed Orders (%)  ->  15.01
+  OK      Occupancy Rate (%)  ->  18.55
+  OK      Profit Margin (%)  ->  45.63
+  OK      Food Waste (% nilai)  ->  5.89
+  OK      Rata-rata Rating  ->  4.27
+  OK      okupansi tiap jam berada di rentang 0 sampai 100%  ->  maks 89.9%
+  OK      jumlah pesanan terlambat (> 20 menit)  ->  1,158 dari 7,715 berwaktu valid
+  OK      maksimal satu ulasan per transaksi
+
+Ringkasan: 90 OK, 0 temuan, 0 gagal

@@ -1,0 +1,31 @@
+menu_id,menu_name,category,station,selling_price,food_cost
+M-01,Rendang Daging,Lauk Utama,Gulai,35000,26850
+M-02,Dendeng Batokok,Lauk Utama,Grill,38000,21400
+M-03,Ayam Pop,Lauk Utama,Goreng,32000,15400
+M-04,Gulai Tunjang,Lauk Utama,Gulai,31000,23650
+M-05,Sate Padang,Sate dan Sup,Grill,28000,17750
+M-06,Gulai Ayam,Lauk Utama,Gulai,30000,16000
+M-07,Gulai Kepala Ikan Kakap,Lauk Utama,Gulai,58000,45950
+M-08,Ayam Balado,Lauk Utama,Goreng,32000,16400
+M-09,Ikan Bakar Lado Mudo,Lauk Utama,Grill,45000,29800
+M-10,Itik Lado Mudo,Lauk Utama,Wok,42000,27800
+M-11,Soto Padang,Sate dan Sup,Gulai,28000,14250
+M-12,Paket Hemat Ayam Pop,Paket,Goreng,36000,18400
+M-13,Paket Rendang Komplit,Paket,Gulai,45000,31600
+M-14,Paru Goreng,Lauk Pendamping,Goreng,18000,8450
+M-15,Telur Dadar Barandam,Lauk Pendamping,Goreng,15000,7300
+M-16,Perkedel Kentang,Lauk Pendamping,Goreng,10000,6900
+M-17,Gulai Cubadak Nangka,Sayur,Wok,14000,7600
+M-18,Daun Singkong Rebus,Sayur,Wok,8000,2200
+M-19,Terong Balado,Sayur,Wok,12000,5200
+M-20,Nasi Putih,Nasi,Cold Station,6000,1850
+M-21,Teh Talua,Minuman,Bar,15000,3450
+M-22,Es Teh Manis,Minuman,Bar,6000,1150
+M-23,Es Jeruk,Minuman,Bar,14000,7150
+M-24,Kopi Kawa Daun,Minuman,Bar,10000,950
+M-25,Jus Alpukat,Minuman,Bar,19000,14700
+M-26,Es Kopi Susu Minang,Minuman,Bar,18000,5050
+M-27,Air Mineral,Minuman,Bar,5000,2600
+M-28,Es Cendol,Dessert,Cold Station,14000,3550
+M-29,Es Durian,Dessert,Cold Station,21000,16400
+M-30,Pisang Goreng Madu,Dessert,Goreng,13000,4450
