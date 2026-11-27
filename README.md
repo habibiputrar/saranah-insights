@@ -1,60 +1,132 @@
-# SARANAH: Dataset Sintetis dan Eksplorasi Data
+# SARANAH Insights
 
-Proyek Akhir Visualisasi Data (DIF61143), S1 Informatika Universitas Andalas.
-Judul: Pengembangan Sistem Dashboard Visualisasi Data untuk Analisis Kinerja Restoran SARANAH.
+Repositori proyek akhir mata kuliah Visualisasi Data (DIF61143), Program Studi S1 Informatika, Universitas Andalas.
 
-Semua data adalah simulasi, bukan transaksi restoran nyata.
+**Judul proyek:** Pengembangan Sistem Dashboard Visualisasi Data untuk Analisis Kinerja Restoran SARANAH.
 
-## Struktur folder
+SARANAH adalah restoran Minangkabau fiktif yang digunakan sebagai studi kasus untuk pengolahan dan visualisasi data. Dataset dibuat menggunakan Python dengan simulasi transaksi, penjualan menu, aktivitas dapur, penggunaan meja, persediaan bahan baku, dan ulasan pelanggan.
 
-```
-saranah-dashboard/
-├── README.md
-├── requirements.txt
-├── src/
-│   ├── config.py             parameter, master data cabang, menu, bahan, resep
-│   ├── master_data.py        membangun tabel master
-│   ├── simulate_orders.py    transaksi, meja, waktu persiapan
-│   ├── simulate_feedback.py  rating dan ulasan
-│   ├── simulate_inventory.py riwayat stok dan inventory
-│   ├── inject_dirty.py       data kotor kecil untuk latihan pembersihan
-│   ├── generate_dataset.py   titik masuk generator
-│   ├── metrics.py            rumus KPI (dipakai notebook dan validasi)
-│   └── validate_dataset.py   skrip validasi
+Seluruh data dalam repositori ini merupakan data sintetis, bukan data transaksi restoran sebenarnya.
+
+## Struktur Proyek
+
+```text
+saranah-insights/
 ├── data/
-│   ├── raw/                  10 CSV hasil generator + dirty_injection_log.csv
-│   └── clean/                10 CSV setelah dibersihkan notebook
+│   ├── raw/
+│   └── clean/
+├── docs/
 ├── notebooks/
 │   └── 01_eksplorasi_dan_pembersihan.ipynb
-├── docs/
-│   ├── ERD.png, ERD.svg, erd.dot, make_erd.py
-│   ├── skema_dan_relasi.md
-│   ├── kamus_data.md
-│   ├── ringkasan_dataset.md
-│   └── hasil_validasi_raw.txt, hasil_validasi_clean.txt
-└── reports/figures/          gambar dari notebook
+├── reports/
+│   └── figures/
+├── src/
+│   ├── config.py
+│   ├── master_data.py
+│   ├── simulate_orders.py
+│   ├── simulate_feedback.py
+│   ├── simulate_inventory.py
+│   ├── inject_dirty.py
+│   ├── generate_dataset.py
+│   ├── metrics.py
+│   └── validate_dataset.py
+├── requirements.txt
+└── README.md
 ```
 
-## Cara menjalankan (VS Code)
+Folder `src` berisi kode pembangkitan data, perhitungan metrik, dan validasi. Dataset mentah disimpan pada `data/raw`, sedangkan dataset yang sudah melalui proses pembersihan tersedia di `data/clean`.
 
-Buka folder `saranah-dashboard` di VS Code, lalu di terminal:
+Eksplorasi data dan proses pembersihan dilakukan melalui Jupyter Notebook. Dokumentasi skema tabel, ERD, kamus data, dan hasil validasi disimpan pada folder `docs`.
 
+## Menjalankan Proyek
+
+Pastikan Python dan Git sudah terpasang. Proyek dapat dijalankan melalui terminal VS Code.
+
+### 1. Clone repositori
+
+```bash
+git clone https://github.com/habibiputrar/saranah-insights.git
+cd saranah-insights
 ```
+
+### 2. Siapkan lingkungan Python
+
+Untuk Windows PowerShell:
+
+```powershell
 python -m venv .venv
-.venv\Scripts\activate            # Windows (macOS/Linux: source .venv/bin/activate)
-pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-python -m src.generate_dataset    # 1. bangkitkan data/raw
+### 3. Bangkitkan dataset
+
+```powershell
+python -m src.generate_dataset
+```
+
+Hasil pembangkitan disimpan pada `data/raw`.
+
+### 4. Jalankan validasi awal
+
+```powershell
 python -m src.validate_dataset --repro --report docs/hasil_validasi_raw.txt
 ```
 
-Lalu buka `notebooks/01_eksplorasi_dan_pembersihan.ipynb`, pilih kernel `.venv`, dan pilih Run All. Notebook membersihkan data dan menulis `data/clean`. Setelah itu:
+### 5. Eksplorasi dan pembersihan data
 
-```
+Buka notebook berikut di VS Code:
+
+`notebooks/01_eksplorasi_dan_pembersihan.ipynb`
+
+Pilih kernel Python dari `.venv`, kemudian jalankan seluruh sel secara berurutan.
+
+Dataset yang telah dibersihkan akan disimpan pada `data/clean`.
+
+### 6. Validasi dataset bersih
+
+```powershell
 python -m src.validate_dataset --dir data/clean --strict --report docs/hasil_validasi_clean.txt
-python docs/make_erd.py           # opsional, perlu Graphviz (perintah dot)
 ```
 
-Opsi generator: `--seed 123` mengganti seed, `--no-dirty` menghasilkan data tanpa masalah kualitas. Parameter lain (jumlah transaksi lewat `ORDER_SCALE`, batas terlambat, karakter cabang, harga menu) ada di `src/config.py`. Dengan seed yang sama hasilnya identik.
+## Konfigurasi
 
-Grafik Plotly di notebook memakai renderer `notebook_connected`, jadi butuh internet saat dibuka. Kalau offline, ganti ke `pio.renderers.default = "browser"`.
+Parameter simulasi dapat diubah melalui `src/config.py`, termasuk jumlah transaksi, karakteristik cabang, harga menu, dan batas waktu keterlambatan pesanan.
+
+Generator juga menerima beberapa opsi:
+
+```powershell
+python -m src.generate_dataset --seed 123
+python -m src.generate_dataset --no-dirty
+```
+
+Penggunaan seed yang sama memungkinkan dataset dibangkitkan kembali dengan hasil yang konsisten.
+
+## Dokumentasi
+
+Dokumentasi yang tersedia pada folder `docs` meliputi:
+
+- `skema_dan_relasi.md` untuk struktur dan hubungan antartabel.
+- `kamus_data.md` untuk penjelasan kolom dataset.
+- `ringkasan_dataset.md` untuk ringkasan hasil simulasi.
+- `ERD.png` dan `ERD.svg` untuk diagram relasi.
+- `hasil_validasi_raw.txt` dan `hasil_validasi_clean.txt` untuk hasil pemeriksaan dataset.
+
+Diagram ERD dapat dibuat ulang dengan menjalankan:
+
+```powershell
+python docs/make_erd.py
+```
+
+Perintah tersebut memerlukan Graphviz.
+
+## Catatan
+
+Visualisasi Plotly pada notebook menggunakan renderer `notebook_connected` yang memerlukan koneksi internet. Jika dijalankan secara offline, renderer dapat diganti menjadi `browser`.
+
+Repositori ini saat ini mencakup pembuatan dataset, eksplorasi, pembersihan, dan validasi data. Pengembangan antarmuka dashboard interaktif menjadi tahap berikutnya.
+
+## Pengembang
+
+**Habibi Putra Rizqullah**  
+S1 Informatika, Universitas Andalas
