@@ -1,4 +1,4 @@
-# Ringkasan Dataset yang Dihasilkan
+# Ringkasan Dataset
 
 Ringkasan ini menggunakan data simulasi dengan seed `20261005`. Ukuran kinerja dihitung dari data setelah pembersihan (`data/clean`).
 
@@ -17,7 +17,7 @@ Ringkasan ini menggunakan data simulasi dengan seed `20261005`. Ukuran kinerja d
 | recipes (pendukung) | 145 | 3 |
 | inventory_ledger (pendukung) | 2.790 | 8 |
 
-Periode: 5 Oktober 2026 sampai 3 November 2026 (30 hari berturut-turut, Senin sampai Selasa, empat akhir pekan penuh). Rata-rata 214,6 transaksi per hari kerja dan 374,2 per hari akhir pekan untuk ketiga cabang.
+Periode: 5 Oktober 2026 sampai 3 November 2026 (30 hari). Rata-rata 214,6 transaksi per hari kerja dan 374,2 per hari akhir pekan untuk ketiga cabang.
 
 Jumlah transaksi mengikuti pengaturan simulasi dalam `src/config.py`. Perubahan parameter memerlukan pembuatan ulang data dan analisis.
 
@@ -46,22 +46,22 @@ Rata-rata nilai transaksi Rp164.528 (median Rp143.000, rentang Rp28.000 sampai R
 
 Keterangan:
 - Okupansi dihitung dari menit meja terpakai dibanding menit meja tersedia pada jam 10.00 sampai 22.00. Rata-ratanya rendah karena meja kosong di jam sepi, tetapi ada jam yang mencapai 89,9%. Jam dengan okupansi di atas 85%: 2 kali di Padang dan 4 kali di Bukittinggi, tidak ada di Payakumbuh.
-- Food waste gabungan memakai bobot nilai rupiah, bukan jumlah mentah, karena satuan bahan berbeda (kg, liter, butir). Rumus di laporan (`waste_qty / qty_terpakai`) tetap dipakai untuk per bahan.
-- Pesanan terlambat berarti `prep_time_min > 20`. sesuai pengaturan simulasi untuk menyediakan variasi kasus pelayanan.
+- Food waste gabungan memakai bobot nilai rupiah, bukan jumlah mentah, karena satuan bahan berbeda (kg, liter, butir). Persentase per bahan dihitung dengan `waste_qty / used_qty`.
+- Pesanan terlambat berarti `prep_time_min > 20`, sesuai batas yang ditetapkan dalam konfigurasi.
 
-## Pola yang sengaja ada di data
+## Hasil analisis
 
 - Puncak pesanan di jam makan siang dan makan malam; akhir pekan jauh lebih ramai, terutama Bukittinggi.
 - Bukittinggi paling banyak terlambat (23,9%), dengan rating terendah (4,05).
 - Pesanan terlambat dapat rating rata-rata 3,28 (377 ulasan), sedangkan yang tepat waktu 4,46 (1.986 ulasan).
 - Lima menu bermargin di bawah 25%: Gulai Kepala Ikan Kakap (20,8%), Es Durian (21,9%), Jus Alpukat (22,6%), Rendang Daging (23,3%), Gulai Tunjang (23,7%). Margin tertinggi 90,5%. Menu-menu ini menyumbang 21,6% pendapatan; Rendang Daging adalah menu terlaris (3.484 porsi) sekaligus bermargin tipis.
-- Grill jadi station paling lambat (median sekitar 15 menit), disusul Goreng, Wok, lalu Gulai.
-- 13 dari 93 baris inventaris berada di bawah atau sama dengan stok minimum di akhir periode; 43 baris punya food waste di atas 5%. Bahan paling boros menurut persentase nilai: Alpukat (14,7%), Cabai Hijau (13,6%), Jeruk Peras (12,0%), Ikan Kakap (11,4%), Santan (10,5%).
+- Kelompok pesanan Grill memiliki waktu persiapan paling lama (median sekitar 15 menit), disusul Goreng, Wok, lalu Gulai.
+- 13 dari 93 baris inventaris berada di bawah atau sama dengan stok minimum di akhir periode; 43 baris memiliki bahan terbuang di atas 5%. Bahan paling boros menurut persentase nilai: Alpukat (14,7%), Cabai Hijau (13,6%), Jeruk Peras (12,0%), Ikan Kakap (11,4%), Santan (10,5%).
 - 74 calon pelanggan dine-in batal karena meja penuh lebih dari 15 menit; mereka tidak tercatat sebagai transaksi.
 
 ## Hasil validasi
 
-`python -m src.validate_dataset --repro` pada `data/raw`: 83 OK, 7 temuan, 0 gagal. Ketujuh temuan memang data kotor yang disisipkan dan sudah didokumentasikan:
+`python -m src.validate_dataset --repro` pada `data/raw`: 84 OK, 7 temuan, 0 gagal. Masalah pada data mentah dirangkum sebagai berikut:
 
 | Temuan | Jumlah baris |
 |---|---:|
@@ -73,7 +73,7 @@ Keterangan:
 | prep_time_min di luar 0 sampai 90 menit | 21 |
 | review_text bermasalah format | 21 |
 
-`python -m src.validate_dataset --dir data/clean --strict`: 90 OK, 0 temuan, 0 gagal. Pengecekan reproduksibilitas (generator dijalankan ulang dengan seed sama, berkas CSV identik byte demi byte) juga lolos. Laporan lengkap ada di `docs/hasil_validasi_raw.txt` dan `docs/hasil_validasi_clean.txt`.
+`python -m src.validate_dataset --dir data/clean --strict`: 90 OK, 0 temuan, 0 gagal. Pembuatan ulang data dengan seed yang sama menghasilkan CSV yang identik. Laporan lengkap ada di `docs/hasil_validasi_raw.txt` dan `docs/hasil_validasi_clean.txt`.
 
 
 Margin pada tabel hanya memperhitungkan biaya bahan, belum termasuk biaya operasional lain. Nilai ini bukan laba bersih restoran.

@@ -1,6 +1,6 @@
 # Skema dan Relasi Tabel
 
-Dataset terdiri dari tujuh tabel utama sesuai rancangan laporan, ditambah tiga tabel pendukung. Diagram ada di `docs/ERD.png` (versi vektor `ERD.svg`, kode sumber `erd.dot`, dibuat ulang dengan `python docs/make_erd.py`). Tabel pendukung diberi warna emas di diagram.
+Data terdiri dari tujuh tabel utama dan tiga tabel pendukung. Hubungan antartabel ditampilkan pada [ERD](ERD.png). Kunci utama (primary key) membedakan setiap catatan, sedangkan kunci penghubung (foreign key) menghubungkan catatan dengan tabel lain.
 
 ## Tabel utama
 
@@ -18,11 +18,11 @@ Dataset terdiri dari tujuh tabel utama sesuai rancangan laporan, ditambah tiga t
 
 Tabel pendukung menghubungkan pemakaian bahan dengan penjualan serta riwayat persediaan.
 
-| Tabel | Alasan dibuat | Primary key |
+| Tabel | Isi | Primary key |
 |---|---|---|
-| `ingredients` | Menyimpan harga satuan bahan. Dipakai untuk menghitung `food_cost` menu dan nilai rupiah bahan terbuang. Juga jadi tujuan foreign key dari `recipes` dan `inventory`. | `item_id` |
-| `recipes` | Takaran bahan per porsi menu. Dari sinilah `used_qty` di `inventory` dihitung (penjualan x resep). | `menu_id` + `item_id` |
-| `inventory_ledger` | Riwayat stok harian: stok awal, pembelian, pemakaian, terbuang, stok akhir. Menjamin stok akhir di `inventory` konsisten. | `ledger_id` |
+| `ingredients` | Nama bahan, satuan, dan harga satuan untuk perhitungan biaya menu serta bahan terbuang. | `item_id` |
+| `recipes` | Takaran bahan setiap porsi menu untuk menghitung pemakaian bahan dari penjualan. | `menu_id` + `item_id` |
+| `inventory_ledger` | Riwayat harian stok awal, pembelian, pemakaian, bahan terbuang, dan stok akhir. | `ledger_id` |
 
 ## Relasi (foreign key)
 
@@ -45,7 +45,7 @@ Tabel pendukung menghubungkan pemakaian bahan dengan penjualan serta riwayat per
 - `menu_cost.food_cost` dihitung dari `recipes` x `ingredients.unit_cost`, dibulatkan ke Rp50.
 - `inventory.used_qty` sama dengan penjualan item x resep, per bahan per cabang.
 - Stok akhir hari ini sama dengan stok awal hari berikutnya; stok tidak pernah negatif.
-- Pesanan `dine-in` selalu punya `table_id` dan `dine_duration_min`; pesanan lain keduanya kosong.
+- Setelah pembersihan, pesanan `dine-in` memiliki `table_id` dan `dine_duration_min`; pesanan lain keduanya kosong.
 - Satu meja tidak dipakai dua pesanan pada waktu yang bersamaan.
 
 ## Catatan struktur
