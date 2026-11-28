@@ -1,7 +1,12 @@
-﻿.venv/
+.venv/
 venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .env
+.env.*
+!.env.example
 .ipynb_checkpoints/
 .vscode/
+.DS_Store
+Thumbs.db
+data/percobaan/

@@ -1,132 +1,106 @@
 # SARANAH Insights
 
-Repositori proyek akhir mata kuliah Visualisasi Data (DIF61143), Program Studi S1 Informatika, Universitas Andalas.
+Pengolahan dan visualisasi data restoran SARANAH untuk proyek akhir mata kuliah Visualisasi Data (DIF61143), S1 Informatika Universitas Andalas.
 
+**Habibi Putra Rizqullah (2411531001)**
 **Judul proyek:** Pengembangan Sistem Dashboard Visualisasi Data untuk Analisis Kinerja Restoran SARANAH.
 
-SARANAH adalah restoran Minangkabau fiktif yang digunakan sebagai studi kasus untuk pengolahan dan visualisasi data. Dataset dibuat menggunakan Python dengan simulasi transaksi, penjualan menu, aktivitas dapur, penggunaan meja, persediaan bahan baku, dan ulasan pelanggan.
+SARANAH merupakan restoran Minangkabau fiktif. Seluruh data dalam proyek ini dibuat melalui simulasi Python, bukan transaksi restoran sebenarnya.
 
-Seluruh data dalam repositori ini merupakan data sintetis, bukan data transaksi restoran sebenarnya.
+## Isi repositori
 
-## Struktur Proyek
+| Lokasi | Isi |
+|---|---|
+| [`data/raw`](data/raw) | Data sebelum pembersihan dan catatan kesalahan yang disisipkan untuk latihan |
+| [`data/clean`](data/clean) | Data setelah pembersihan, siap digunakan untuk analisis |
+| [`notebooks`](notebooks) | Langkah pemeriksaan, pembersihan, perhitungan, dan visualisasi data |
+| [`src`](src) | Kode simulasi data, perhitungan ukuran kinerja, dan validasi |
+| [`docs`](docs) | Kamus data, hubungan antartabel, ERD, dan laporan validasi |
+| [`reports/figures`](reports/figures) | Grafik hasil analisis |
 
-```text
-saranah-insights/
-├── data/
-│   ├── raw/
-│   └── clean/
-├── docs/
-├── notebooks/
-│   └── 01_eksplorasi_dan_pembersihan.ipynb
-├── reports/
-│   └── figures/
-├── src/
-│   ├── config.py
-│   ├── master_data.py
-│   ├── simulate_orders.py
-│   ├── simulate_feedback.py
-│   ├── simulate_inventory.py
-│   ├── inject_dirty.py
-│   ├── generate_dataset.py
-│   ├── metrics.py
-│   └── validate_dataset.py
-├── requirements.txt
-└── README.md
-```
+Dataset mencakup 3 cabang, 30 menu, 60 meja, dan 7.715 pesanan dalam periode 5 Oktober–3 November 2026. Penjelasan lengkap tersedia di [ringkasan dataset](docs/ringkasan_dataset.md).
 
-Folder `src` berisi kode pembangkitan data, perhitungan metrik, dan validasi. Dataset mentah disimpan pada `data/raw`, sedangkan dataset yang sudah melalui proses pembersihan tersedia di `data/clean`.
+## Buka di Google Colab
 
-Eksplorasi data dan proses pembersihan dilakukan melalui Jupyter Notebook. Dokumentasi skema tabel, ERD, kamus data, dan hasil validasi disimpan pada folder `docs`.
+[![Buka di Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/habibiputrar/saranah-insights/blob/main/notebooks/01_eksplorasi_dan_pembersihan.ipynb)
 
-## Menjalankan Proyek
+1. Buka notebook melalui tombol di atas.
+2. Pilih **File → Save a copy in Drive** untuk menyimpan salinan pribadi.
+3. Pilih **Runtime → Run all**. CPU sudah cukup untuk analisis ini.
 
-Pastikan Python dan Git sudah terpasang. Proyek dapat dijalankan melalui terminal VS Code.
+Notebook menyiapkan berkas proyek saat dijalankan di Colab. Data mentah dan data bersih sudah tersedia, sehingga tidak perlu membangkitkan dataset dari awal. Berkas yang dibuat pada penyimpanan sementara Colab perlu diunduh jika ingin disimpan terpisah dari notebook.
 
-### 1. Clone repositori
+## Jalankan di komputer
+
+Gunakan Python 3.10 atau lebih baru.
 
 ```bash
 git clone https://github.com/habibiputrar/saranah-insights.git
 cd saranah-insights
-```
-
-### 2. Siapkan lingkungan Python
-
-Untuk Windows PowerShell:
-
-```powershell
 python -m venv .venv
+```
+
+Aktifkan lingkungan Python:
+
+```powershell
+# Windows PowerShell
 .\.venv\Scripts\Activate.ps1
+```
+
+```bash
+# Linux atau macOS
+source .venv/bin/activate
+```
+
+Pasang kebutuhan dan buka notebook:
+
+```bash
 python -m pip install -r requirements.txt
+python -m jupyter notebook notebooks/01_eksplorasi_dan_pembersihan.ipynb
 ```
 
-### 3. Bangkitkan dataset
+Jalankan sel secara berurutan. Hasil pembersihan ditulis ke `data/clean`, sedangkan grafik Matplotlib disimpan ke `reports/figures`.
 
-```powershell
-python -m src.generate_dataset
-```
+## Pemeriksaan data
 
-Hasil pembangkitan disimpan pada `data/raw`.
+```bash
+# Periksa data mentah
+python -m src.validate_dataset --dir data/raw --report docs/hasil_validasi_raw.txt
 
-### 4. Jalankan validasi awal
-
-```powershell
-python -m src.validate_dataset --repro --report docs/hasil_validasi_raw.txt
-```
-
-### 5. Eksplorasi dan pembersihan data
-
-Buka notebook berikut di VS Code:
-
-`notebooks/01_eksplorasi_dan_pembersihan.ipynb`
-
-Pilih kernel Python dari `.venv`, kemudian jalankan seluruh sel secara berurutan.
-
-Dataset yang telah dibersihkan akan disimpan pada `data/clean`.
-
-### 6. Validasi dataset bersih
-
-```powershell
+# Periksa hasil pembersihan; temuan dianggap sebagai kegagalan
 python -m src.validate_dataset --dir data/clean --strict --report docs/hasil_validasi_clean.txt
 ```
 
-## Konfigurasi
+Data mentah sengaja memiliki isian kosong, penulisan tidak seragam, dan waktu persiapan yang tidak wajar. Catatannya tersedia di `data/raw/dirty_injection_log.csv`. Isian meja pada pesanan bungkus dan antar memang boleh kosong.
 
-Parameter simulasi dapat diubah melalui `src/config.py`, termasuk jumlah transaksi, karakteristik cabang, harga menu, dan batas waktu keterlambatan pesanan.
+## Membuat ulang dataset (opsional)
 
-Generator juga menerima beberapa opsi:
-
-```powershell
-python -m src.generate_dataset --seed 123
-python -m src.generate_dataset --no-dirty
+```bash
+python -m src.generate_dataset
+python -m src.validate_dataset --dir data/raw --repro
 ```
 
-Penggunaan seed yang sama memungkinkan dataset dibangkitkan kembali dengan hasil yang konsisten.
+Perintah generator menimpa CSV di `data/raw`. Jalankan kembali notebook untuk memperbarui data bersih dan hasil analisis. Parameter simulasi tersedia di `src/config.py`.
+
+Untuk mencoba parameter lain tanpa menimpa data utama:
+
+```bash
+python -m src.generate_dataset --seed 123 --out data/percobaan
+```
 
 ## Dokumentasi
 
-Dokumentasi yang tersedia pada folder `docs` meliputi:
+- [Ringkasan dataset dan hasil analisis](docs/ringkasan_dataset.md)
+- [Kamus data](docs/kamus_data.md)
+- [Skema dan hubungan antartabel](docs/skema_dan_relasi.md)
+- [Diagram relasi tabel](docs/ERD.png)
+- [Hasil validasi data mentah](docs/hasil_validasi_raw.txt)
+- [Hasil validasi data bersih](docs/hasil_validasi_clean.txt)
 
-- `skema_dan_relasi.md` untuk struktur dan hubungan antartabel.
-- `kamus_data.md` untuk penjelasan kolom dataset.
-- `ringkasan_dataset.md` untuk ringkasan hasil simulasi.
-- `ERD.png` dan `ERD.svg` untuk diagram relasi.
-- `hasil_validasi_raw.txt` dan `hasil_validasi_clean.txt` untuk hasil pemeriksaan dataset.
+ERD dapat dibuat ulang dengan `python docs/make_erd.py` setelah Graphviz terpasang.
 
-Diagram ERD dapat dibuat ulang dengan menjalankan:
+## Cakupan proyek
 
-```powershell
-python docs/make_erd.py
-```
+Repositori ini berisi dataset, pengolahan, visualisasi awal, dan pemeriksaan data. Kode antarmuka dashboard interaktif belum tersedia di repositori ini.
 
-Perintah tersebut memerlukan Graphviz.
-
-## Catatan
-
-Visualisasi Plotly pada notebook menggunakan renderer `notebook_connected` yang memerlukan koneksi internet. Jika dijalankan secara offline, renderer dapat diganti menjadi `browser`.
-
-Repositori ini saat ini mencakup pembuatan dataset, eksplorasi, pembersihan, dan validasi data. Pengembangan antarmuka dashboard interaktif menjadi tahap berikutnya.
-
-## Pengembang
-
-**Habibi Putra Rizqullah**  
-S1 Informatika, Universitas Andalas
+Margin pada analisis dihitung dari harga jual setelah dikurangi biaya bahan. Nilai tersebut belum memperhitungkan gaji, sewa, pajak, dan biaya operasional lain, sehingga tidak dapat dianggap sebagai laba bersih restoran.
