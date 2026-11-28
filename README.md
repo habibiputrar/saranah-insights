@@ -97,10 +97,8 @@ python -m src.generate_dataset --seed 123 --out data/percobaan
 - [Hasil validasi data mentah](docs/hasil_validasi_raw.txt)
 - [Hasil validasi data bersih](docs/hasil_validasi_clean.txt)
 
-ERD dapat dibuat ulang dengan `python docs/make_erd.py` setelah Graphviz terpasang.
+## Progres
 
-## Cakupan proyek
-
-Repositori ini berisi dataset, pengolahan, visualisasi awal, dan pemeriksaan data. Kode antarmuka dashboard interaktif belum tersedia di repositori ini.
+Tahap saat ini adalah pengolahan data. Dataset, notebook, dan hasil pemeriksaan sudah tersedia. Tahap berikutnya adalah membuat wireframe sebelum mengerjakan dashboard.
 
 Margin pada analisis dihitung dari harga jual setelah dikurangi biaya bahan. Nilai tersebut belum memperhitungkan gaji, sewa, pajak, dan biaya operasional lain, sehingga tidak dapat dianggap sebagai laba bersih restoran.
