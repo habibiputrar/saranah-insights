@@ -16,7 +16,7 @@ Dataset terdiri dari tujuh tabel utama sesuai rancangan laporan, ditambah tiga t
 
 ## Tabel pendukung
 
-Ketiganya ditambahkan karena angka inventaris harus bisa ditelusuri, tidak ditulis begitu saja.
+Tabel pendukung menghubungkan pemakaian bahan dengan penjualan serta riwayat persediaan.
 
 | Tabel | Alasan dibuat | Primary key |
 |---|---|---|
@@ -48,8 +48,8 @@ Ketiganya ditambahkan karena angka inventaris harus bisa ditelusuri, tidak ditul
 - Pesanan `dine-in` selalu punya `table_id` dan `dine_duration_min`; pesanan lain keduanya kosong.
 - Satu meja tidak dipakai dua pesanan pada waktu yang bersamaan.
 
-## Catatan penyimpangan dari rancangan laporan
+## Catatan struktur
 
-- Di laporan tabel `inventory` memakai `item_id` sebagai primary key. Karena satu bahan ada di tiga cabang, dipakai `inventory_id` sebagai primary key dan `item_id` jadi foreign key ke `ingredients`. Kolom `item_name` dan `unit` tetap ada di `inventory` supaya bisa dibaca langsung; validasi memastikan isinya sama dengan `ingredients`.
-- `inventory` ditambah relasi ke `ingredients` dan `inventory_ledger`; kolom yang diminta tetap lengkap.
-- Kolom `station` dipakai untuk "bagian dapur" pada `menu_cost`, mengikuti nama kolom di laporan.
+- Karena satu bahan tersedia di tiga cabang, digunakan `inventory_id` sebagai primary key dan `item_id` jadi foreign key ke `ingredients`. Kolom `item_name` dan `unit` tetap ada di `inventory` supaya bisa dibaca langsung; validasi memastikan isinya sama dengan `ingredients`.
+- `inventory` ditambah relasi ke `ingredients` dan `inventory_ledger`.
+- Kolom `station` dipakai untuk "bagian dapur" pada `menu_cost`.
