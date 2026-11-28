@@ -94,6 +94,8 @@ python -m src.generate_dataset --seed 123 --out data/percobaan
 - [Kamus data](docs/kamus_data.md)
 - [Skema dan hubungan antartabel](docs/skema_dan_relasi.md)
 - [Diagram relasi tabel](docs/ERD.png)
+- [Use case dashboard](docs/use_case.png)
+- [Alur proses pesanan](docs/alur_pesanan.png)
 - [Hasil validasi data mentah](docs/hasil_validasi_raw.txt)
 - [Hasil validasi data bersih](docs/hasil_validasi_clean.txt)
 
