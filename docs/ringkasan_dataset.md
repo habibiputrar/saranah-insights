@@ -1,6 +1,6 @@
 # Ringkasan Dataset yang Dihasilkan
 
-Semua angka di bawah diambil dari eksekusi nyata generator (seed `20261005`), notebook, dan skrip validasi. Data ini simulasi, bukan transaksi restoran sungguhan. Angka KPI dihitung dari data setelah pembersihan (`data/clean`).
+Ringkasan ini menggunakan data simulasi dengan seed `20261005`. Ukuran kinerja dihitung dari data setelah pembersihan (`data/clean`).
 
 ## Ukuran data
 
@@ -19,7 +19,7 @@ Semua angka di bawah diambil dari eksekusi nyata generator (seed `20261005`), no
 
 Periode: 5 Oktober 2026 sampai 3 November 2026 (30 hari berturut-turut, Senin sampai Selasa, empat akhir pekan penuh). Rata-rata 214,6 transaksi per hari kerja dan 374,2 per hari akhir pekan untuk ketiga cabang.
 
-Jumlah transaksi jauh di atas target minimum 1.500. Itu akibat dari kebutuhan okupansi: dengan 60 meja, transaksi yang terlalu sedikit membuat meja nyaris selalu kosong dan analisis okupansi tidak bermakna. Kalau mau lebih ringkas, turunkan `ORDER_SCALE` di `src/config.py` (misalnya 0.4 menghasilkan sekitar 3.000 transaksi, tetapi okupansi puncak akan jauh lebih rendah).
+Jumlah transaksi mengikuti pengaturan simulasi dalam `src/config.py`. Perubahan parameter memerlukan pembuatan ulang data dan analisis.
 
 ## Komposisi transaksi
 
@@ -31,7 +31,7 @@ Jumlah transaksi jauh di atas target minimum 1.500. Itu akibat dari kebutuhan ok
 
 Rata-rata nilai transaksi Rp164.528 (median Rp143.000, rentang Rp28.000 sampai Rp556.000). Jam tersibuk 12.00 (1.321 transaksi), 13.00 (1.171), 19.00 (1.121), dan 18.00 (1.039). Kontribusi pendapatan terbesar dari kategori Lauk Utama (47,9%).
 
-## KPI (tujuh KPI pada Tabel 6 laporan)
+## Ukuran kinerja restoran
 
 | KPI | Semua cabang | Padang | Bukittinggi | Payakumbuh |
 |---|---:|---:|---:|---:|
@@ -47,7 +47,7 @@ Rata-rata nilai transaksi Rp164.528 (median Rp143.000, rentang Rp28.000 sampai R
 Keterangan:
 - Okupansi dihitung dari menit meja terpakai dibanding menit meja tersedia pada jam 10.00 sampai 22.00. Rata-ratanya rendah karena meja kosong di jam sepi, tetapi ada jam yang mencapai 89,9%. Jam dengan okupansi di atas 85%: 2 kali di Padang dan 4 kali di Bukittinggi, tidak ada di Payakumbuh.
 - Food waste gabungan memakai bobot nilai rupiah, bukan jumlah mentah, karena satuan bahan berbeda (kg, liter, butir). Rumus di laporan (`waste_qty / qty_terpakai`) tetap dipakai untuk per bahan.
-- Pesanan terlambat berarti `prep_time_min > 20`. Hasilnya melebihi target 10% di laporan, itu disengaja supaya peringatan keterlambatan di dashboard punya data untuk diuji.
+- Pesanan terlambat berarti `prep_time_min > 20`. sesuai pengaturan simulasi untuk menyediakan variasi kasus pelayanan.
 
 ## Pola yang sengaja ada di data
 
@@ -61,7 +61,7 @@ Keterangan:
 
 ## Hasil validasi
 
-`python -m src.validate_dataset --repro` pada `data/raw`: 84 OK, 7 temuan, 0 gagal. Ketujuh temuan memang data kotor yang disisipkan dan sudah didokumentasikan:
+`python -m src.validate_dataset --repro` pada `data/raw`: 83 OK, 7 temuan, 0 gagal. Ketujuh temuan memang data kotor yang disisipkan dan sudah didokumentasikan:
 
 | Temuan | Jumlah baris |
 |---|---:|
@@ -75,9 +75,5 @@ Keterangan:
 
 `python -m src.validate_dataset --dir data/clean --strict`: 90 OK, 0 temuan, 0 gagal. Pengecekan reproduksibilitas (generator dijalankan ulang dengan seed sama, berkas CSV identik byte demi byte) juga lolos. Laporan lengkap ada di `docs/hasil_validasi_raw.txt` dan `docs/hasil_validasi_clean.txt`.
 
-## Hal yang berbeda dari draf laporan
 
-- Bab 1.8 menyebut 500 transaksi, 7 hari, dan 3 tabel. Dataset ini mengikuti permintaan terbaru: 30 hari, tujuh tabel utama, ribuan transaksi. Bagian itu di laporan perlu diperbarui.
-- Draf laporan merencanakan duplikasi data pada data kotor. Duplikat primary key dan foreign key rusak tidak disisipkan, karena bertentangan dengan syarat relasi harus valid. Data kotor dibatasi ke nilai kosong, format tidak seragam, dan outlier pada kolom non-kunci.
-- Batas pesanan terlambat di laporan masih "[isi]"; dipakai 20 menit (bisa diubah di `config.LATE_LIMIT_MIN`).
-- Tabel `ingredients`, `recipes`, dan `inventory_ledger` tambahan (alasan di `skema_dan_relasi.md`).
+Margin pada tabel hanya memperhitungkan biaya bahan, belum termasuk biaya operasional lain. Nilai ini bukan laba bersih restoran.
