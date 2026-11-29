@@ -61,7 +61,8 @@ def filters_panel(data):
         branch.selectbox("Cabang", ["", *cities], format_func=lambda key: cities.get(key, "Semua cabang"), key="branch")
         category.selectbox("Kategori menu", ["", *sorted(data["menu_cost"].category.unique())],
                            format_func=lambda label: label or "Semua kategori", key="category")
-        reset.button("Reset filter", on_click=st.session_state.update, args=(defaults,), width="stretch")
+        reset.button("Reset filter", icon=":material/restart_alt:",
+                     on_click=st.session_state.update, args=(defaults,), width="stretch")
     selected = Filters(*(st.session_state[key] for key in defaults))
     if selected.end < selected.start:
         st.error("Tanggal akhir harus sama atau setelah tanggal mulai.")
@@ -101,7 +102,8 @@ def download(page, result, branch, notices, detail="", label="Unduh CSV"):
     frame = export_frame(page, result, branch, notices, detail)
     filename = f"saranah-{detail or page}.csv"
     st.download_button(label, frame.to_csv(index=False).encode("utf-8-sig"), filename, "text/csv",
-                       key=filename, on_click="ignore", type="secondary" if detail else "primary")
+                       key=filename, on_click="ignore", icon=":material/download:",
+                       type="secondary" if detail else "primary")
 
 
 KPI_DETAILS = {
