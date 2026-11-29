@@ -1,6 +1,7 @@
 """Entry point dashboard SARANAH untuk Streamlit."""
 from base64 import b64decode, b64encode
 from datetime import timedelta
+from functools import partial
 from html import escape
 from pathlib import Path
 import sys
@@ -9,7 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -104,28 +104,67 @@ def download(page, result, branch, notices, detail="", label="Unduh CSV"):
                        key=filename, on_click="ignore", type="secondary" if detail else "primary")
 
 
+KPI_DETAILS = {
+    "Pendapatan": "Total penjualan",
+    "Jumlah pesanan": "Pesanan unik",
+    "Waktu persiapan": "Rata-rata hingga siap saji",
+    "Rata-rata pesanan": "Per pesanan unik",
+    "Pesanan terlambat": "Persiapan lebih dari 20 menit",
+    "Persentase terlambat": "Dari pesanan dalam cakupan",
+    "Stok menipis": "Pada atau di bawah batas minimum",
+    "Persediaan tercatat": "Pasangan bahan dan cabang",
+    "Tanggal stok": "Posisi stok pada akhir hari",
+    "Biaya bahan": "Berdasarkan porsi terjual",
+    "Margin setelah bahan": "Sebelum biaya operasional",
+    "Rating rata-rata": "Penilaian pelanggan",
+    "Jumlah ulasan": "Pada periode terpilih",
+    "Cakupan ulasan": "Pesanan dengan ulasan",
+}
+
+
 def cards(*metrics, summary=False):
     css_key = "indicator_cards" if summary else "kpi_cards"
     with st.container(key=css_key, horizontal=True, gap="small"):
-        for label, value in metrics:
-            st.metric(label, value, border=not summary, width="stretch")
+        for index, (label, value) in enumerate(metrics):
+            if summary:
+                st.metric(label, value)
+            else:
+                with st.container(key=f"kpi_tile_{index}"):
+                    st.metric(label, value)
+                    st.caption(KPI_DETAILS[label])
 
 
-def table(title, fields, rows, hint=None):
+def table(title, fields, rows, hint=None, *, numeric=(), action=None):
     with st.container(border=True, key=f"table_{title}"):
-        st.subheader(title)
-        if hint:
-            st.caption(hint)
-        if rows:
-            st.dataframe(pd.DataFrame(rows, columns=fields), hide_index=True, height="auto")
-        else:
+        with st.container(key=f"panel_heading_{title}"):
+            if action:
+                heading, controls = st.columns([5, 2], vertical_alignment="center")
+                heading.html(f'<h2 class="panel-title">{escape(title)}</h2>')
+                with controls:
+                    action()
+            else:
+                st.subheader(title)
+            if hint:
+                st.caption(hint)
+        if not rows:
             st.info("Tidak ada data untuk filter ini.")
+            return
+        head = "".join(f'<th scope="col" class="{"numeric" if i in numeric else ""}">{escape(field)}</th>'
+                       for i, field in enumerate(fields))
+        body = "".join(
+            "<tr>" + "".join(f'<td class="{"numeric" if i in numeric else ""}">{escape(str(value))}</td>'
+                              for i, value in enumerate(row)) + "</tr>"
+            for row in rows
+        )
+        st.html(f'<div class="dashboard-table-scroll" tabindex="0" role="region" aria-label="{escape(title)}">'
+                f'<table class="dashboard-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
 
 
 def show_charts(page, result, terms=None):
     for i, (title, content) in enumerate(charts(page, result, terms)):
         with st.container(border=True, key=f"chart_{page}_{i}"):
-            st.subheader(title)
+            with st.container(key=f"panel_heading_chart_{page}_{i}"):
+                st.subheader(title)
             st.image(b64decode(content), width="stretch")
 
 
@@ -167,9 +206,9 @@ def branch_map(data, result, filters):
 
     map_column, info = st.columns([3, 2])
     map_key = "branch_map_" + (filters.branch or "all")
+    map_column.subheader("Peta ilustrasi")
     map_column.plotly_chart(fig, key=map_key, on_select=lambda: select_pin(map_key, cities),
                             selection_mode="points", config={"displayModeBar": False}, theme=None)
-    map_column.caption("Peta dan alamat merupakan ilustrasi lokasi.")
     sales = result["branch_sales"][["revenue", "orders"]].reindex([selected], fill_value=0).iloc[0]
     table_count = data["tables"].branch_id.eq(selected).sum()
     with info:
@@ -225,7 +264,8 @@ def render_page(page, result, filters, notices):
               "Diurutkan dari jumlah porsi terbanyak.")
         if result["count"]:
             with st.container(border=True, key="chart_daily"):
-                st.subheader("Tren pendapatan harian")
+                with st.container(key="panel_heading_daily"):
+                    st.subheader("Tren pendapatan harian")
                 st.plotly_chart(daily_plot(result["daily"]), theme=None)
             show_charts(page, result)
 
@@ -268,11 +308,12 @@ def render_page(page, result, filters, notices):
     elif page == "keuangan":
         cards(("Pendapatan", revenue), ("Biaya bahan", rupiah(result["cost"])),
               ("Margin setelah bahan", percent(result["margin"])))
+        margin_export = (partial(download, page, result, None, notices, "margin", "Unduh margin rendah")
+                         if len(result["low_margin"]) else None)
         table("Menu dengan margin di bawah 25%", ["Menu", "Harga jual", "Biaya bahan", "Margin"],
               [(m.menu_name, rupiah(m.selling_price), rupiah(m.food_cost), percent(m.margin))
-               for m in result["low_margin"].itertuples()], "Menu yang terjual dalam cakupan filter.")
-        if len(result["low_margin"]):
-            download(page, result, None, notices, "margin", "Unduh margin rendah")
+               for m in result["low_margin"].itertuples()], "Menu yang terjual dalam cakupan filter.",
+              numeric=(1, 2, 3), action=margin_export)
         show_charts(page, result)
 
     elif page == "ulasan":
@@ -289,12 +330,21 @@ def render_page(page, result, filters, notices):
     elif page == "peringatan":
         if not notices:
             st.info("Tidak ada peringatan untuk filter ini.")
+        actions = {"terlambat": "Lihat pesanan", "stok": "Lihat stok", "margin": "Lihat margin",
+                   "limbah": "Lihat bahan terbuang", "okupansi": "Lihat okupansi", "ulasan": "Lihat ulasan"}
         for title, count, unit, rule, action, target, anchor in notices:
-            with st.container(border=True):
-                st.subheader(title)
-                st.write(f"**{number(count)} {unit}** · {rule}")
-                st.write(action)
-                st.button("Lihat rincian", key=anchor, on_click=navigate, args=(target,))
+            with st.container(border=True, key=f"alert_panel_{anchor}"):
+                heading, impact = st.columns([4, 1], vertical_alignment="center")
+                heading.subheader(title)
+                impact.html(f'<span class="alert-impact">{number(count)} {escape(unit)}</span>')
+                with st.container(gap="xxsmall"):
+                    st.caption("Status")
+                    st.write(rule)
+                with st.container(gap="xxsmall"):
+                    st.caption("Tindakan")
+                    st.write(action)
+                with st.container(horizontal_alignment="right"):
+                    st.button(actions[anchor], key=anchor, on_click=navigate, args=(target,))
 
 
 def main():
@@ -314,11 +364,15 @@ def main():
     filters = filters_panel(data)
     result = analyze(data, filters)
     notices = alerts(result, filters)
-    branch = branch_map(data, result, filters) if page == "cabang" else None
+    with st.container(key="page_content"):
+        branch = None
+        if page == "cabang":
+            with st.container(border=True, key="chart_branch_map"):
+                branch = branch_map(data, result, filters)
+        else:
+            render_page(page, result, filters, notices)
     with download_slot:
         download(page, result, branch, notices)
-    if page != "cabang":
-        render_page(page, result, filters, notices)
 
 
 if __name__ == "__main__":
