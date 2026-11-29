@@ -33,6 +33,20 @@ button:focus-visible, input:focus-visible { outline: 2px solid #b68a32; }
 [data-testid="stSidebarHeader"] { position: absolute; inset: 4px 6px auto auto; z-index: 2; padding: 0; min-height: 24px; }
 [data-testid="stSidebarHeader"] button { color: white; min-width: 44px; min-height: 44px; }
 [data-testid="stExpandSidebarButton"] { color: var(--dashboard-green); min-width: 44px; min-height: 44px; }
+[data-testid="stExpandSidebarButton"] {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-width: 94px; margin: 4px 8px; padding: 10px 14px;
+  border: 1px solid var(--dashboard-line); border-radius: 8px; background: white;
+}
+[data-testid="stExpandSidebarButton"] > * { display: none; }
+[data-testid="stExpandSidebarButton"]::before {
+  content: ""; width: 18px; height: 2px; background: currentColor;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor; border-radius: 2px;
+}
+[data-testid="stExpandSidebarButton"]::after { content: "Menu"; font: 600 14px/20px Arial, sans-serif; }
+[data-testid="stExpandSidebarButton"]:hover { background: #eef5ef; border-color: #9fb4a4; }
+[data-testid="stSidebarHeader"] button > * { display: none; }
+[data-testid="stSidebarHeader"] button::before { content: "×"; font: 400 28px/1 Arial, sans-serif; }
 .st-key-sidebar_shell { min-height: calc(100dvh - 64px); gap: 24px; }
 .st-key-sidebar_shell > div:has(.st-key-sidebar_profile) { margin-top: auto; }
 .st-key-brand_logo { margin: 6px 0 12px; }
