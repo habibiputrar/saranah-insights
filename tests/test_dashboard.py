@@ -132,6 +132,9 @@ class DashboardTest(TestCase):
                 self.assertFalse(ui.exception)
                 self.assertEqual(ui.title[0].value, "Dashboard Saranah" if page == "ringkasan" else heading)
                 self.assertTrue(ui.get("download_button"))
+                if page == "penjualan":
+                    menu_heading = next(item.proto.body for item in ui.get("html") if "Menu terlaris</h2>" in item.proto.body)
+                    self.assertIn('class="panel-description">Diurutkan dari jumlah porsi terbanyak.', menu_heading)
         headings = [h.value for h in ui.subheader]
         self.assertIn("Pesanan terlambat", headings)
         self.assertIn("Stok menipis", headings)
@@ -148,7 +151,7 @@ class DashboardTest(TestCase):
         ui.text_input[1].set_value("Dapur")
         next(b for b in ui.button if b.label == "Simpan").click().run()
         ui.button(key="nav_ringkasan").click().run()
-        profile = ui.sidebar.get("html")[0].proto.body
+        profile = next(item.proto.body for item in ui.sidebar.get("html") if "profile-ident" in item.proto.body)
         self.assertIn("Penguji", profile)
         self.assertIn("Dapur", profile)
 
