@@ -1,6 +1,6 @@
 # Desain Dashboard SARANAH
 
-Revisi 1 setelah pengujian prototype, 29 November 2026. Revisi ini menjadi acuan implementasi dashboard.
+Revisi pertama desain SARANAH disusun pada 29 November 2026 berdasarkan pengujian prototipe. Dokumen ini merangkum perubahan desain dan interaksi yang menjadi acuan aplikasi.
 
 - `wireframe/`: 13 layar struktur antarmuka, dengan placeholder untuk logo, grafik, peta, dan isi tabel.
 - `mockup/`: 13 layar visual dalam format SVG yang dapat diedit.
@@ -24,7 +24,7 @@ Ringkasan didasarkan pada 16 baris respons: 8 menggunakan laptop/komputer dan 8 
 
 Peta dan alamat cabang sengaja dibuat sebagai ilustrasi. Desain tidak memakai lokasi restoran nyata, tile peta, atau koordinat geografis sebagai bukti lokasi.
 
-Angka transaksi, menu, dan persediaan pada mockup mengikuti `data/clean/`. Contoh seluruh periode mencakup 7.715 pesanan, pendapatan Rp1.269.330.000, 1.158 pesanan terlambat (15,01%), dan 13 pasangan bahan–cabang dengan stok kritis. Angka contoh lama yang berbeda sudah diganti.
+Angka transaksi, menu, dan persediaan pada mockup mengikuti `data/clean/`. Contoh seluruh periode mencakup 7.715 pesanan, pendapatan Rp1.269.330.000, 1.158 pesanan terlambat (15,01%), dan 13 pasangan bahan–cabang dengan stok kritis.
 
 ## Pratinjau revisi
 
@@ -51,7 +51,7 @@ Angka transaksi, menu, dan persediaan pada mockup mengikuti `data/clean/`. Conto
 | Membaca peringatan dan tindakan | `08_Peringatan.svg` |
 | Mengembalikan filter awal | Tombol Reset filter pada seluruh halaman |
 
-## Perilaku untuk implementasi
+## Interaksi dashboard
 
 1. Filter tanggal dibatasi pada periode data tersedia. Tanggal akhir tidak boleh mendahului tanggal mulai.
 2. Penerapan filter memperbarui KPI, grafik, tabel, dan peringatan sesuai cakupannya. Jika hasilnya kosong, tampilkan kondisi tanpa data.
@@ -60,10 +60,10 @@ Angka transaksi, menu, dan persediaan pada mockup mengikuti `data/clean/`. Conto
 5. Peringatan dibentuk dari kondisi data, bukan teks tetap. Tombol Lihat pesanan dan Lihat stok membuka daftar terkait.
 6. Pada ponsel, navigasi menjadi menu buka-tutup, kartu dan grafik disusun vertikal, serta tabel bergulir di dalam area tabel.
 
-SVG adalah rancangan statis. Interaksi di atas belum menjadi bukti fungsi aplikasi; pengujian berikutnya dilakukan setelah implementasi. Tidak ada siklus revisi desain tambahan yang direncanakan sebelum coding.
+SVG dan PDF dapat digunakan untuk meninjau tata letak. Jalankan aplikasi dengan petunjuk di [README utama](../../README.md) untuk mencoba interaksi dashboard.
 
 ## Figma
 
 [File Figma](https://www.figma.com/design/QMLEpsoLWbjcSplc2qkjXc/Saranah-Desain-Konsep?node-id=25-2587)
 
-Perubahan SVG dalam repositori tidak otomatis mengubah file atau koneksi prototype Figma. Impor berkas revisi dan sambungkan interaksinya bila file Figma juga diperbarui.
+Ekspor desain revisi yang digunakan untuk implementasi tersedia di folder ini. Tautan Figma membuka berkas desain sumber.
