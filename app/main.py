@@ -366,9 +366,13 @@ def render_page(page, result, filters, notices):
 
 
 def main():
-    st.set_page_config(page_title="Dashboard Saranah", page_icon=str(ASSETS / "logo.png"), layout="wide")
+    st.set_page_config(page_title="Dashboard Saranah", page_icon=str(ASSETS / "logo.png"),
+                       layout="wide", initial_sidebar_state=232)
     st.html(ASSETS / "dashboard.css")
     page = sidebar()
+    with st.container(key="sidebar_behavior"):
+        script = (ASSETS / "sidebar.js").read_text(encoding="utf-8")
+        st.html(f"<script>{script}</script>", unsafe_allow_javascript=True)
     st.html(f'<div class="dashboard-trail"><span>Dashboard / {PAGES[page]}</span></div>')
     with st.container(key="title_row"):
         heading, actions = st.columns([4, 1.3], vertical_alignment="center")
