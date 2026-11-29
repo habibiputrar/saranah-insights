@@ -73,14 +73,14 @@
 .st-key-sidebar_profile button[data-testid="stPopoverButton"] p {
   position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
 }
-.st-key-sidebar_profile button[data-testid="stPopoverButton"] svg { display: none; }
+.st-key-sidebar_profile button[data-testid="stPopoverButton"] > div > [aria-hidden="true"] { display: none; }
 .st-key-sidebar_profile button[data-testid="stPopoverButton"]:hover { background: #2b5641; }
-.profile-ident { display: flex; gap: .48rem; align-items: center; color: white; overflow-wrap: break-word; }
+.profile-ident { display: flex; gap: .32rem; align-items: center; color: white; overflow-wrap: break-word; }
 .profile-ident > span {
   display: grid; place-items: center; border-radius: 50%; background: #2b5641;
-  flex: 0 0 1.75rem; height: 1.75rem; font-size: .82rem; font-weight: 700;
+  flex: 0 0 1.5rem; height: 1.5rem; font-size: .82rem; font-weight: 700;
 }
-.profile-ident strong, .profile-ident small { display: block; font-size: .78rem; }
+.profile-ident strong, .profile-ident small { display: block; font-size: .74rem; }
 .profile-ident small { color: #d1e1d5; margin-top: .22rem; font-size: .68rem; }
 
 .dashboard-trail {
@@ -150,8 +150,8 @@
 
 .st-key-overview_panels > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { gap: var(--card-gap); }
 .st-key-overview_panels [data-testid="stColumn"] > div { height: 100%; }
-.st-key-overview_panels [data-testid="stLayoutWrapper"]:has(> .st-key-restaurant_status) { flex: 1; }
-.st-key-restaurant_status { flex: 1; }
+.st-key-overview_panels [data-testid="stLayoutWrapper"]:has(> .st-key-restaurant_status, > .st-key-chart_ringkasan_0),
+.st-key-restaurant_status, .st-key-chart_ringkasan_0 { flex: 1; }
 [class*="st-key-chart_"] [data-testid="stImage"] { max-width: 720px; }
 .st-key-restaurant_status [data-testid="stVerticalBlock"] { gap: .65rem; }
 .st-key-restaurant_status [data-testid="stMarkdownContainer"] p { margin-bottom: 0; font-size: .85rem; }
