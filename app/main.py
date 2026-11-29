@@ -74,9 +74,10 @@ def sidebar():
     page = st.session_state.setdefault("page", "ringkasan")
     with st.sidebar, st.container(key="sidebar_shell"):
         with st.container(key="brand_logo", horizontal_alignment="center"):
-            st.image((ASSETS / "logo.png").read_bytes(), width=176)
+            # Size the logo with CSS so Streamlit keeps a high-resolution PNG.
+            st.image((ASSETS / "logo.png").read_bytes(), width="content", output_format="PNG")
         with st.container(key="sidebar_menu", gap="xxsmall"):
-            st.caption("DASHBOARD")
+            st.html('<div class="sidebar-section-label">DASHBOARD</div>')
             for (key, label), icon in zip(PAGES.items(), NAV_ICONS):
                 st.button(label, key=f"nav_{key}", icon=f":material/{icon}:", width="stretch",
                           type="primary" if key == page else "secondary", on_click=navigate, args=(key,))
@@ -87,7 +88,7 @@ def sidebar():
                 with st.form("profile_editor"):
                     name = st.text_input("Nama", value=name, max_chars=40)
                     role = st.text_input("Peran", value=role, max_chars=50)
-                    if st.form_submit_button("Simpan"):
+                    if st.form_submit_button("Simpan", key="profile_save", type="primary"):
                         if name.strip() and role.strip():
                             st.session_state.profile = (name.strip(), role.strip())
                         else:
@@ -136,18 +137,22 @@ def cards(*metrics, summary=False):
                     st.caption(KPI_DETAILS[label])
 
 
+def panel_heading(title, hint=None):
+    description = f'<p class="panel-description">{escape(hint)}</p>' if hint else ""
+    st.html(f'<div class="panel-heading"><h2 class="panel-title">{escape(title)}</h2>{description}</div>')
+
+
 def table(title, fields, rows, hint=None, *, numeric=(), action=None):
     with st.container(border=True, key=f"table_{title}"):
         with st.container(key=f"panel_heading_{title}"):
             if action:
-                heading, controls = st.columns([5, 2], vertical_alignment="center")
-                heading.html(f'<h2 class="panel-title">{escape(title)}</h2>')
+                heading, controls = st.columns([5, 2], vertical_alignment="top")
+                with heading:
+                    panel_heading(title, hint)
                 with controls:
                     action()
             else:
-                st.subheader(title)
-            if hint:
-                st.caption(hint)
+                panel_heading(title, hint)
         if not rows:
             st.info("Tidak ada data untuk filter ini.")
             return
@@ -165,8 +170,7 @@ def table(title, fields, rows, hint=None, *, numeric=(), action=None):
 def show_charts(page, result, terms=None):
     for i, (title, content) in enumerate(charts(page, result, terms)):
         with st.container(border=True, key=f"chart_{page}_{i}"):
-            with st.container(key=f"panel_heading_chart_{page}_{i}"):
-                st.subheader(title)
+            panel_heading(title)
             st.image(b64decode(content), width="stretch")
 
 
@@ -222,7 +226,7 @@ def render_branch_map(data, result, filters, pins, cities, selected):
     map_key = "branch_map_" + (filters.branch or "all")
     map_column.plotly_chart(fig, key=map_key, on_select=lambda: select_pin(map_key, cities),
                             selection_mode="points", config={"displayModeBar": False}, theme=None)
-    map_column.caption("Peta ilustrasi, bukan lokasi nyata.")
+    map_column.caption("Peta ilustrasi")
     sales = result["branch_sales"][["revenue", "orders"]].reindex([selected], fill_value=0).iloc[0]
     table_count = data["tables"].branch_id.eq(selected).sum()
     with info, st.container(key="branch_detail"):
@@ -279,8 +283,7 @@ def render_page(page, result, filters, notices):
               "Diurutkan dari jumlah porsi terbanyak.")
         if result["count"]:
             with st.container(border=True, key="chart_daily"):
-                with st.container(key="panel_heading_daily"):
-                    st.subheader("Tren pendapatan harian")
+                panel_heading("Tren pendapatan harian")
                 st.plotly_chart(daily_plot(result["daily"]), theme=None)
             show_charts(page, result)
 
