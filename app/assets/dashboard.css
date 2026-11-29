@@ -1,0 +1,134 @@
+/* Match the project mockup while retaining Streamlit's keyboard controls. */
+:root {
+  --dashboard-ink: #20382d;
+  --dashboard-muted: #52675b;
+  --dashboard-green: #216747;
+  --dashboard-dark: #123b2c;
+  --dashboard-line: #dfe6de;
+}
+
+.stApp { font-family: Arial, sans-serif; }
+[data-testid="stMainBlockContainer"] { max-width: 1550px; padding: 2.55rem 1.25rem 2rem; }
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { gap: .85rem; }
+[data-testid="stHeader"] { background: transparent; height: 2.5rem; }
+[data-testid="stAppDeployButton"] { display: none; }
+[data-testid="stSidebar"] { width: clamp(146px, 14.5vw, 226px) !important; min-width: clamp(146px, 14.5vw, 226px); }
+[data-testid="stSidebarContent"] { padding-inline: 0 !important; }
+[data-testid="stSidebarUserContent"] { padding: .52rem .6rem; }
+[data-testid="stSidebarHeader"] { position: absolute; inset: .1rem .25rem auto auto; z-index: 2; padding: 0; min-height: 1rem; }
+.st-key-sidebar_shell { min-height: calc(100dvh - 1.65rem); gap: .6rem; }
+.st-key-sidebar_shell > div:has(> .st-key-sidebar_profile) { margin-top: auto; }
+.st-key-brand_logo { margin: 0.3rem 0 0.65rem; }
+.st-key-sidebar_menu [data-testid="stCaptionContainer"] p {
+  color: #dce9df;
+  font-size: .66rem;
+  letter-spacing: .04em;
+  margin: 0 0 0 .35rem !important;
+}
+.st-key-sidebar_menu button {
+  justify-content: flex-start !important;
+  min-height: 2.1rem;
+  border: 1px solid transparent;
+  color: #ecf3ee;
+  background: transparent;
+  padding: .32rem .34rem;
+  box-shadow: none;
+}
+.st-key-sidebar_menu button p { font-size: .78rem; white-space: nowrap; }
+.st-key-sidebar_menu [data-testid="stCaptionContainer"] { min-height: 1rem; }
+.st-key-sidebar_menu button[data-testid="stBaseButton-primary"] {
+  background: #2b5641;
+  color: white;
+  font-weight: 700;
+}
+.st-key-sidebar_menu button:hover { background: #2b5641; color: white; border-color: #558064; }
+.st-key-sidebar_profile {
+  position: relative;
+  padding: .65rem 1.2rem .15rem .05rem;
+  border-top: 1px solid #446952;
+}
+.st-key-sidebar_profile [data-testid="stPopover"] { position: absolute; top: .55rem; right: 0; }
+.st-key-sidebar_profile button[data-testid="stPopoverButton"] {
+  min-height: 1.7rem; min-width: 1.25rem; border: 0; background: transparent; padding: .1rem;
+}
+.st-key-sidebar_profile button[data-testid="stPopoverButton"] p {
+  position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+}
+.st-key-sidebar_profile button[data-testid="stPopoverButton"] svg { display: none; }
+.st-key-sidebar_profile button[data-testid="stPopoverButton"]:hover { background: #2b5641; }
+.profile-ident { display: flex; gap: .48rem; align-items: center; color: white; overflow-wrap: break-word; }
+.profile-ident > span {
+  display: grid; place-items: center; border-radius: 50%; background: #2b5641;
+  flex: 0 0 1.75rem; height: 1.75rem; font-size: .82rem; font-weight: 700;
+}
+.profile-ident strong, .profile-ident small { display: block; font-size: .78rem; }
+.profile-ident small { color: #d1e1d5; margin-top: .22rem; font-size: .68rem; }
+
+.dashboard-trail {
+  display: flex; justify-content: space-between; color: var(--dashboard-muted);
+  border-bottom: 1px solid var(--dashboard-line); background: #fff; padding: .65rem 1.25rem;
+  margin: -2.55rem -1.25rem 0; min-height: 2.55rem; font-size: .76rem; align-items: center;
+}
+.dashboard-trail strong { color: var(--dashboard-green); margin-right: 2.2rem; }
+.st-key-title_row h1 { color: var(--dashboard-ink); font: 700 clamp(1.4rem, 2.5vw, 2.2rem)/1.15 Arial, sans-serif; padding: .24rem 0; }
+.st-key-title_row [data-testid="stElementContainer"]:has([data-testid="stDownloadButton"]) { align-self: flex-end; width: auto; }
+.st-key-title_row [data-testid="stDownloadButton"] { display: flex; justify-content: flex-end; width: 100%; }
+.st-key-title_row [data-testid="stDownloadButton"] button { min-width: 6.6rem; background: var(--dashboard-green); border-color: var(--dashboard-green); }
+.st-key-title_row [data-testid="stDownloadButton"] button:hover { background: #174c35; }
+
+.st-key-filter_bar [data-testid="stVerticalBlock"] { gap: .22rem; }
+.st-key-filter_bar [data-testid="stWidgetLabel"] { min-height: 0; margin-bottom: .12rem; }
+.st-key-filter_bar [data-testid="stWidgetLabel"] p,
+.st-key-filter_bar [data-testid="stCaptionContainer"] p { color: var(--dashboard-muted); font-size: .78rem; }
+.st-key-filter_bar [data-testid="stSelectbox"] [role="combobox"],
+.st-key-filter_bar [data-testid="stPopoverButton"] { min-height: 2.3rem; background: white; font-size: .83rem; }
+.st-key-filter_bar [data-testid="stPopoverButton"] { justify-content: space-between; }
+.st-key-filter_bar button[data-testid="stBaseButton-secondary"] { border-color: var(--dashboard-green); color: var(--dashboard-green); background: #fff; }
+
+.st-key-restaurant_status, .st-key-overview_indicators,
+[class*="st-key-chart_"], [class*="st-key-table_"] {
+  background: white; border-color: var(--dashboard-line);
+}
+[data-testid="stMain"] h3 { color: var(--dashboard-ink); font: 700 1.03rem/1.25 Arial, sans-serif; padding: 0; }
+.st-key-kpi_cards [data-testid="stMetric"] {
+  background: white; border-color: var(--dashboard-line);
+  border-radius: .48rem; min-height: clamp(5.15rem, 8.5vw, 7.5rem); padding: .65rem;
+}
+.st-key-kpi_cards > div { flex: 1 1 0; min-width: 0; }
+.st-key-kpi_cards > div:first-child [data-testid="stMetric"] { background: var(--dashboard-dark); border-color: var(--dashboard-dark); }
+.st-key-kpi_cards > div:first-child [data-testid="stMetric"] [data-testid="stMetricLabel"],
+.st-key-kpi_cards > div:first-child [data-testid="stMetric"] [data-testid="stMetricValue"] { color: #fff; }
+.st-key-kpi_cards [data-testid="stMetricLabel"] p,
+.st-key-indicator_cards [data-testid="stMetricLabel"] p { font-size: .76rem; }
+.st-key-kpi_cards [data-testid="stMetricValue"] { font: 700 clamp(1.1rem, 2.15vw, 1.95rem)/1.23 Arial, sans-serif; }
+.st-key-indicator_cards > div { flex: 1 1 0; min-width: 0; }
+.st-key-indicator_cards [data-testid="stMetricValue"] { font: 700 clamp(1rem, 1.65vw, 1.5rem)/1.2 Arial, sans-serif; }
+
+.st-key-overview_panels [data-testid="stColumn"] > div { height: 100%; }
+.st-key-restaurant_status [data-testid="stVerticalBlock"] { gap: .65rem; }
+.st-key-restaurant_status [data-testid="stMarkdownContainer"] p { margin-bottom: 0; font-size: .85rem; }
+.st-key-restaurant_status [data-testid="stCaptionContainer"] p { color: var(--dashboard-muted); font-size: .73rem; }
+.st-key-restaurant_status [data-testid="stHorizontalBlock"] { gap: .2rem; }
+.st-key-restaurant_status [data-testid="stButton"] { display: flex; justify-content: flex-end; }
+.st-key-restaurant_status button { border: 0; background: transparent; min-height: 1.8rem; padding: .1rem 0; color: var(--dashboard-green); }
+.st-key-restaurant_status button p { font-size: .75rem; font-weight: 700; }
+.st-key-restaurant_status button:hover { text-decoration: underline; color: var(--dashboard-green); }
+
+@media (max-width: 700px) {
+  [data-testid="stMainBlockContainer"] { padding: 4rem 1rem 1.5rem; }
+  [data-testid="stSidebar"] { width: min(74vw, 265px) !important; min-width: min(74vw, 265px); }
+  .dashboard-trail { display: none; }
+  .st-key-title_row [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; gap: .6rem; }
+  .st-key-title_row [data-testid="stColumn"] { width: auto; min-width: 0; }
+  .st-key-title_row h1 { font-size: 1.6rem; }
+  .st-key-filter_bar [data-testid="stHorizontalBlock"] { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .st-key-filter_bar [data-testid="stColumn"] { width: auto; min-width: 0; }
+  .st-key-filter_bar [data-testid="stColumn"]:first-child { grid-column: span 2; }
+  .st-key-filter_bar [data-testid="stColumn"]:last-child { grid-column: span 2; }
+  .st-key-kpi_cards { display: grid !important; grid-template-columns: 1fr; }
+  .st-key-indicator_cards { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-key-kpi_cards [data-testid="stMetric"] { min-height: auto; }
+  .st-key-overview_panels [data-testid="stHorizontalBlock"]:not(.st-key-restaurant_status [data-testid="stHorizontalBlock"]) { display: grid; grid-template-columns: 1fr; }
+  .st-key-overview_panels [data-testid="stColumn"] { width: auto; min-width: 0; }
+  .st-key-restaurant_status [data-testid="stHorizontalBlock"] { display: grid; grid-template-columns: 1.15fr 1fr; }
+}

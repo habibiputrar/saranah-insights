@@ -6,3 +6,4 @@ plotly>=5.20
 jupyter
 ipykernel
 nbformat
+streamlit==1.66.0
