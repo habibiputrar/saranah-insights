@@ -73,7 +73,7 @@ def sidebar():
     page = st.session_state.setdefault("page", "ringkasan")
     with st.sidebar, st.container(key="sidebar_shell"):
         with st.container(key="brand_logo", horizontal_alignment="center"):
-            st.image((ASSETS / "logo.png").read_bytes(), width=142)
+            st.image((ASSETS / "logo.png").read_bytes(), width=176)
         with st.container(key="sidebar_menu", gap="xxsmall"):
             st.caption("DASHBOARD")
             for (key, label), icon in zip(PAGES.items(), NAV_ICONS):
@@ -124,13 +124,13 @@ KPI_DETAILS = {
 
 def cards(*metrics, summary=False):
     css_key = "indicator_cards" if summary else "kpi_cards"
-    with st.container(key=css_key, horizontal=True, gap="small"):
-        for index, (label, value) in enumerate(metrics):
-            if summary:
-                st.metric(label, value)
-            else:
-                with st.container(key=f"kpi_tile_{index}"):
-                    st.metric(label, value)
+    with st.container(key=css_key):
+        widths = [1.4, 1, 1, 1] if len(metrics) == 4 and not summary else len(metrics)
+        columns = st.columns(widths, gap="medium")
+        for index, (column, (label, value)) in enumerate(zip(columns, metrics)):
+            with column, st.container(key=f"{css_key}_{index}"):
+                st.metric(label, value, border=not summary, width="stretch")
+                if not summary:
                     st.caption(KPI_DETAILS[label])
 
 
@@ -185,13 +185,24 @@ def branch_map(data, result, filters):
     cities = {b.branch_id: b.city for b, _ in pins}
     if st.session_state.get("pin") not in cities:
         st.session_state.pin = next(iter(cities))
-    selected = st.radio("Pilih cabang", list(cities), format_func=cities.get, horizontal=True, key="pin")
+    with st.container(border=True, key="branch_panel"):
+        st.subheader("Lokasi cabang")
+        if len(cities) > 1:
+            selected = st.pills("Pilih cabang", list(cities), format_func=cities.get,
+                                key="pin", required=True, label_visibility="collapsed")
+        else:
+            selected = st.session_state.pin
+        return render_branch_map(data, result, filters, pins, cities, selected)
+
+
+def render_branch_map(data, result, filters, pins, cities, selected):
+    """Render the map and selected branch together inside one visual panel."""
     branch = next(b for b, _ in pins if b.branch_id == selected)
 
     fig = go.Figure(go.Scatter(
         x=[xy[0] for _, xy in pins], y=[xy[1] for _, xy in pins], text=list(cities.values()),
         customdata=list(cities), mode="markers+text", textposition="bottom center",
-        marker=dict(size=[20 if key == selected else 14 for key in cities],
+        marker=dict(size=[28 if key == selected else 22 for key in cities],
                     color=["#216747" if key == selected else "#55775e" for key in cities],
                     line=dict(color=["#b68a32" if key == selected else "white" for key in cities], width=3)),
         selected=dict(marker=dict(opacity=1)), unselected=dict(marker=dict(opacity=1)),
@@ -201,23 +212,24 @@ def branch_map(data, result, filters):
                          x=0, y=1, sizex=1, sizey=1, sizing="stretch", layer="below")
     fig.update_xaxes(range=[0, 100], visible=False, fixedrange=True)
     fig.update_yaxes(range=[100, 0], visible=False, fixedrange=True)
-    fig.update_layout(height=350, margin=dict(l=0, r=0, b=0, t=0),
+    fig.update_layout(height=380, margin=dict(l=12, r=12, b=12, t=12),
+                      font=dict(family="Arial", size=14, color="#20382d"),
                       clickmode="event+select", dragmode=False, paper_bgcolor="#eef2e8")
 
-    map_column, info = st.columns([3, 2])
+    map_column, info = st.columns([3, 2], gap="large")
     map_key = "branch_map_" + (filters.branch or "all")
-    map_column.subheader("Peta ilustrasi")
     map_column.plotly_chart(fig, key=map_key, on_select=lambda: select_pin(map_key, cities),
                             selection_mode="points", config={"displayModeBar": False}, theme=None)
+    map_column.caption("Peta ilustrasi, bukan lokasi nyata.")
     sales = result["branch_sales"][["revenue", "orders"]].reindex([selected], fill_value=0).iloc[0]
     table_count = data["tables"].branch_id.eq(selected).sum()
-    with info:
+    with info, st.container(key="branch_detail"):
         st.subheader(branch.branch_name)
-        st.text(branch.address)
-        st.text(f"Jam buka {OPEN_HOUR:02}.00–{CLOSE_HOUR:02}.00")
-        st.text(f"Kapasitas {number(table_count)} meja")
-        st.metric("Pendapatan", rupiah(sales.revenue))
-        st.metric("Pesanan", number(sales.orders))
+        st.markdown(escape(branch.address))
+        st.caption(f"Jam buka {OPEN_HOUR:02}.00–{CLOSE_HOUR:02}.00 · {number(table_count)} meja")
+        with st.container(key="branch_metrics"):
+            st.metric("Pendapatan", rupiah(sales.revenue), border=True)
+            st.metric("Pesanan", number(sales.orders), border=True)
     return selected
 
 
@@ -229,7 +241,8 @@ def render_page(page, result, filters, notices):
 
     if page == "ringkasan":
         cards(("Pendapatan", revenue), ("Jumlah pesanan", count),
-              ("Waktu persiapan", prep_minutes(result["prep"])))
+              ("Waktu persiapan", prep_minutes(result["prep"])),
+              ("Pesanan terlambat", percent(result["delay_share"])))
         with st.container(key="overview_panels"):
             graphs, status = st.columns([1.46, 1])
             with graphs:
@@ -351,7 +364,7 @@ def main():
     st.set_page_config(page_title="Dashboard Saranah", page_icon=str(ASSETS / "logo.png"), layout="wide")
     st.html(ASSETS / "dashboard.css")
     page = sidebar()
-    st.html(f'<div class="dashboard-trail"><span>Dashboard / {PAGES[page]}</span><strong>SARANAH</strong></div>')
+    st.html(f'<div class="dashboard-trail"><span>Dashboard / {PAGES[page]}</span></div>')
     with st.container(key="title_row"):
         heading, actions = st.columns([4, 1.3], vertical_alignment="center")
         heading.title("Dashboard Saranah" if page == "ringkasan" else PAGES[page])
@@ -367,8 +380,7 @@ def main():
     with st.container(key="page_content"):
         branch = None
         if page == "cabang":
-            with st.container(border=True, key="chart_branch_map"):
-                branch = branch_map(data, result, filters)
+            branch = branch_map(data, result, filters)
         else:
             render_page(page, result, filters, notices)
     with download_slot:
