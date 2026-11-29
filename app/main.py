@@ -373,7 +373,8 @@ def main():
     with st.container(key="sidebar_behavior"):
         script = (ASSETS / "sidebar.js").read_text(encoding="utf-8")
         st.html(f"<script>{script}</script>", unsafe_allow_javascript=True)
-    st.html(f'<div class="dashboard-trail"><span>Dashboard / {PAGES[page]}</span></div>')
+    st.html(f'<div class="dashboard-trail"><span>Dashboard / {PAGES[page]}</span></div>'
+            f'<div class="mobile-nav-title">{PAGES[page]}</div>')
     with st.container(key="title_row"):
         heading, actions = st.columns([4, 1.3], vertical_alignment="center")
         heading.title("Dashboard Saranah" if page == "ringkasan" else PAGES[page])
