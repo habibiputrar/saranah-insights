@@ -138,7 +138,7 @@ class DashboardTest(TestCase):
         ui.button(key="stok").click().run()
         self.assertEqual(ui.title[0].value, "Inventaris")
         ui.button(key="nav_cabang").click().run()
-        ui.radio(key="pin").set_value("BR-03").run()
+        ui.button_group(key="pin").set_value("BR-03").run()
         self.assertIn("SARANAH Payakumbuh", [h.value for h in ui.subheader])
         self.assertEqual(ui.metric[0].value, "Rp239.388.000")
         ui.selectbox(key="branch").set_value("BR-01").run()
