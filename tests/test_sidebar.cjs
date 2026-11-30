@@ -10,6 +10,7 @@ function browser({ narrow = false, expanded = false, controlVisible = true } = {
   const listeners = {};
   let closes = 0;
   let focuses = 0;
+  let opens = 0;
   const sidebar = {
     dataset: { collapsed: String(!expanded) },
     querySelector: () => ({
@@ -27,7 +28,7 @@ function browser({ narrow = false, expanded = false, controlVisible = true } = {
     requestAnimationFrame: fn => fn(),
     document: {
       querySelector: selector => selector === '[data-testid="stSidebar"]'
-        ? sidebar : { focus: () => focuses++ },
+        ? sidebar : { focus: () => focuses++, click: () => { opens++; sidebar.dataset.collapsed = 'false'; } },
       addEventListener: (name, fn) => { (listeners[name] ??= []).push(fn); },
     },
   });
@@ -39,7 +40,7 @@ function browser({ narrow = false, expanded = false, controlVisible = true } = {
     resize: matches => { media.matches = matches; listeners.resize(); },
     click: nav => listeners.click.forEach(fn => fn({ target: new Element(nav) })),
     escape: () => listeners.keydown.forEach(fn => fn({ key: 'Escape' })),
-    closes: () => closes, focuses: () => focuses,
+    closes: () => closes, focuses: () => focuses, opens: () => opens,
   };
 }
 
@@ -85,5 +86,13 @@ test('Streamlit reruns do not install duplicate listeners', () => {
 test('hidden sidebar controls are left to Streamlit', () => {
   const ui = browser({ narrow: true, expanded: true, controlVisible: false });
   ui.click(true);
+  assert.equal(ui.closes(), 0);
+});
+
+test('growing to desktop restores the fixed sidebar', () => {
+  const ui = browser({ narrow: true });
+  ui.resize(false);
+  assert.equal(ui.opens(), 1);
+  ui.escape();
   assert.equal(ui.closes(), 0);
 });
