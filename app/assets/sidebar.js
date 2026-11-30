@@ -3,7 +3,7 @@
   if (window.__saranahSidebarBehavior) return;
   window.__saranahSidebarBehavior = true;
 
-  const narrow = window.matchMedia("(max-width: 1150px)");
+  const narrow = window.matchMedia("(max-width: 700px)");
   function closeSidebar(restoreFocus = false) {
     if (!narrow.matches) return;
     const sidebar = document.querySelector('[data-testid="stSidebar"]');
@@ -26,6 +26,13 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeSidebar(true);
   });
-  narrow.addEventListener("change", () => closeSidebar());
+  function syncSidebar() {
+    if (narrow.matches) {
+      closeSidebar();
+    } else {
+      document.querySelector('[data-testid="stExpandSidebarButton"]')?.click();
+    }
+  }
+  narrow.addEventListener("change", syncSidebar);
   requestAnimationFrame(() => closeSidebar());
 })();
