@@ -367,7 +367,7 @@ def render_page(page, result, filters, notices):
 
 def main():
     st.set_page_config(page_title="Dashboard Saranah", page_icon=str(ASSETS / "logo.png"),
-                       layout="wide", initial_sidebar_state=232)
+                       layout="wide", initial_sidebar_state="expanded")
     st.html(ASSETS / "dashboard.css")
     page = sidebar()
     with st.container(key="sidebar_behavior"):
