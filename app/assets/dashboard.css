@@ -207,7 +207,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid #b68a32; }
 }
 @media (max-width: 700px) {
   [data-testid="stHeader"] { height: 56px; background: white; border-bottom: 1px solid var(--dashboard-line); }
-  [data-testid="stToolbar"] { display: none; }
+  [data-testid="stToolbar"] button:not([data-testid="stExpandSidebarButton"]) { display: none; }
+  [data-testid="stToolbar"] > div > div:not(:has([data-testid="stExpandSidebarButton"])) { display: none; }
   [data-testid="stMainBlockContainer"] { padding: 76px 16px 32px; }
   .mobile-nav-title {
     display: flex; align-items: center; position: fixed; top: 0; left: 72px; right: 16px;
